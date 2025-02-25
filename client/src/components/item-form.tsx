@@ -19,6 +19,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { useState } from "react";
+import { useToast } from "@/hooks/use-toast";
+import { apiRequest } from "@/lib/queryClient";
+import { Loader2 } from "lucide-react";
 
 interface ItemFormProps {
   onSubmit: (data: InsertItem) => void;
@@ -26,6 +30,9 @@ interface ItemFormProps {
 }
 
 export default function ItemForm({ onSubmit, isSubmitting }: ItemFormProps) {
+  const { toast } = useToast();
+  const [isUploading, setIsUploading] = useState(false);
+
   const form = useForm<InsertItem>({
     resolver: zodResolver(insertItemSchema),
     defaultValues: {
@@ -36,6 +43,62 @@ export default function ItemForm({ onSubmit, isSubmitting }: ItemFormProps) {
       reportedBy: "", // In a real app, this would come from auth
     },
   });
+
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    // Check file size (max 5MB)
+    if (file.size > 5 * 1024 * 1024) {
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description: "Image size should be less than 5MB",
+      });
+      return;
+    }
+
+    // Check file type
+    if (!file.type.startsWith("image/")) {
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description: "Please upload an image file",
+      });
+      return;
+    }
+
+    setIsUploading(true);
+    try {
+      const formData = new FormData();
+      formData.append("image", file);
+
+      const res = await fetch("/api/upload", {
+        method: "POST",
+        body: formData,
+      });
+
+      if (!res.ok) {
+        throw new Error("Failed to upload image");
+      }
+
+      const { imageUrl } = await res.json();
+      form.setValue("imageUrl", imageUrl);
+
+      toast({
+        title: "Success",
+        description: "Image uploaded successfully",
+      });
+    } catch (error) {
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description: "Failed to upload image",
+      });
+    } finally {
+      setIsUploading(false);
+    }
+  };
 
   return (
     <Form {...form}>
@@ -118,21 +181,43 @@ export default function ItemForm({ onSubmit, isSubmitting }: ItemFormProps) {
           name="imageUrl"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Image URL</FormLabel>
+              <FormLabel>Image</FormLabel>
               <FormControl>
-                <Input
-                  type="url"
-                  placeholder="https://example.com/image.jpg"
-                  {...field}
-                />
+                <div className="space-y-4">
+                  <Input
+                    type="file"
+                    accept="image/*"
+                    onChange={handleImageUpload}
+                    disabled={isUploading}
+                  />
+                  {field.value && (
+                    <div className="aspect-video w-full max-w-sm overflow-hidden rounded-lg border">
+                      <img
+                        src={field.value}
+                        alt="Preview"
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                  )}
+                </div>
               </FormControl>
               <FormMessage />
             </FormItem>
           )}
         />
 
-        <Button type="submit" disabled={isSubmitting}>
-          {isSubmitting ? "Submitting..." : "Submit"}
+        <Button 
+          type="submit" 
+          disabled={isSubmitting || isUploading}
+        >
+          {isSubmitting || isUploading ? (
+            <>
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              {isUploading ? "Uploading..." : "Submitting..."}
+            </>
+          ) : (
+            "Submit"
+          )}
         </Button>
       </form>
     </Form>

@@ -3,14 +3,29 @@ import { createServer, type Server } from "http";
 import { WebSocketServer, WebSocket } from "ws";
 import { storage } from "./storage";
 import { insertItemSchema, insertMessageSchema } from "@shared/schema";
+import multer from "multer";
+import { mkdir } from "fs/promises";
+import { join } from "path";
+import express from "express";
+
+
+// Configure multer for memory storage
+const upload = multer({ storage: multer.memoryStorage() });
 
 export async function registerRoutes(app: Express): Promise<Server> {
   const httpServer = createServer(app);
   const wss = new WebSocketServer({ server: httpServer, path: '/ws' });
 
+  // Ensure uploads directory exists
+  const uploadDir = join(process.cwd(), 'uploads');
+  await mkdir(uploadDir, { recursive: true });
+
+  // Serve uploaded files
+  app.use('/uploads', express.static(uploadDir));
+
   // WebSocket connections
   const clients = new Map<string, WebSocket>();
-  
+
   wss.on('connection', (ws) => {
     ws.on('message', (message) => {
       const data = JSON.parse(message.toString());
@@ -27,6 +42,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
         }
       }
     });
+  });
+
+  // Image upload endpoint
+  app.post('/api/upload', upload.single('image'), async (req, res) => {
+    if (!req.file) {
+      return res.status(400).json({ message: 'No file uploaded' });
+    }
+    try {
+      const imageUrl = await storage.uploadImage(req.file);
+      res.json({ imageUrl });
+    } catch (error) {
+      res.status(500).json({ message: 'Failed to upload image' });
+    }
   });
 
   // Items API
@@ -55,7 +83,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     if (!status || !['open', 'closed'].includes(status)) {
       return res.status(400).json({ message: 'Invalid status' });
     }
-    
+
     const item = await storage.updateItemStatus(parseInt(req.params.id), status);
     if (!item) return res.status(404).json({ message: 'Item not found' });
     res.json(item);
@@ -81,9 +109,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
     if (!result.success) {
       return res.status(400).json({ message: 'Invalid message data' });
     }
-    
+
     const message = await storage.createMessage(result.data);
-    
+
     // Notify receiver via WebSocket
     const receiverSocket = clients.get(message.receiver);
     if (receiverSocket?.readyState === WebSocket.OPEN) {
@@ -92,7 +120,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         message
       }));
     }
-    
+
     res.status(201).json(message);
   });
 

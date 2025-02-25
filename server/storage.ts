@@ -1,4 +1,6 @@
 import { Item, InsertItem, Message, InsertMessage } from "@shared/schema";
+import { writeFile } from "fs/promises";
+import { join } from "path";
 
 export interface IStorage {
   // Items
@@ -7,6 +9,7 @@ export interface IStorage {
   createItem(item: InsertItem): Promise<Item>;
   updateItemStatus(id: number, status: string): Promise<Item | undefined>;
   searchItems(query: string): Promise<Item[]>;
+  uploadImage(file: Express.Multer.File): Promise<string>;
 
   // Messages
   getMessages(itemId: number): Promise<Message[]>;
@@ -22,6 +25,15 @@ export class MemStorage implements IStorage {
   constructor() {
     this.items = new Map();
     this.messages = new Map();
+  }
+
+  async uploadImage(file: Express.Multer.File): Promise<string> {
+    const uploadDir = join(process.cwd(), 'uploads');
+    const filename = `${Date.now()}-${file.originalname}`;
+    const filepath = join(uploadDir, filename);
+
+    await writeFile(filepath, file.buffer);
+    return `/uploads/${filename}`;
   }
 
   async getItems(): Promise<Item[]> {
@@ -47,7 +59,7 @@ export class MemStorage implements IStorage {
   async updateItemStatus(id: number, status: string): Promise<Item | undefined> {
     const item = this.items.get(id);
     if (!item) return undefined;
-    
+
     const updatedItem = { ...item, status };
     this.items.set(id, updatedItem);
     return updatedItem;
@@ -55,7 +67,7 @@ export class MemStorage implements IStorage {
 
   async searchItems(query: string): Promise<Item[]> {
     const lowercaseQuery = query.toLowerCase();
-    return Array.from(this.items.values()).filter(item => 
+    return Array.from(this.items.values()).filter(item =>
       item.title.toLowerCase().includes(lowercaseQuery) ||
       item.description.toLowerCase().includes(lowercaseQuery) ||
       item.location.toLowerCase().includes(lowercaseQuery)
