@@ -2,6 +2,13 @@ import { pgTable, text, serial, integer, boolean, timestamp } from "drizzle-orm/
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
+export const users = pgTable("users", {
+  id: serial("id").primaryKey(),
+  username: text("username").notNull(),
+  password: text("password").notNull(),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
+
 export const items = pgTable("items", {
   id: serial("id").primaryKey(),
   title: text("title").notNull(),
@@ -23,6 +30,9 @@ export const messages = pgTable("messages", {
   sentAt: timestamp("sent_at").notNull().defaultNow(),
 });
 
+export const insertUserSchema = createInsertSchema(users)
+  .omit({ id: true, createdAt: true });
+
 export const insertItemSchema = createInsertSchema(items)
   .omit({ id: true, status: true, reportedAt: true })
   .extend({
@@ -33,6 +43,8 @@ export const insertItemSchema = createInsertSchema(items)
 export const insertMessageSchema = createInsertSchema(messages)
   .omit({ id: true, sentAt: true });
 
+export type User = typeof users.$inferSelect;
+export type InsertUser = z.infer<typeof insertUserSchema>;
 export type Item = typeof items.$inferSelect;
 export type InsertItem = z.infer<typeof insertItemSchema>;
 export type Message = typeof messages.$inferSelect;

@@ -7,7 +7,7 @@ import multer from "multer";
 import { mkdir } from "fs/promises";
 import { join } from "path";
 import express from "express";
-
+import { setupAuth } from "./auth";
 
 // Configure multer for memory storage
 const upload = multer({ storage: multer.memoryStorage() });
@@ -15,6 +15,9 @@ const upload = multer({ storage: multer.memoryStorage() });
 export async function registerRoutes(app: Express): Promise<Server> {
   const httpServer = createServer(app);
   const wss = new WebSocketServer({ server: httpServer, path: '/ws' });
+
+  // Setup authentication
+  setupAuth(app);
 
   // Ensure uploads directory exists
   const uploadDir = join(process.cwd(), 'uploads');
@@ -70,6 +73,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   app.post('/api/items', async (req, res) => {
+    if (!req.isAuthenticated()) {
+      return res.status(401).json({ message: 'Please login to report items' });
+    }
+
     const result = insertItemSchema.safeParse(req.body);
     if (!result.success) {
       return res.status(400).json({ message: 'Invalid item data' });
@@ -79,6 +86,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   app.patch('/api/items/:id/status', async (req, res) => {
+    if (!req.isAuthenticated()) {
+      return res.status(401).json({ message: 'Please login to update items' });
+    }
+
     const { status } = req.body;
     if (!status || !['open', 'closed'].includes(status)) {
       return res.status(400).json({ message: 'Invalid status' });
@@ -100,11 +111,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Messages API
   app.get('/api/items/:id/messages', async (req, res) => {
+    if (!req.isAuthenticated()) {
+      return res.status(401).json({ message: 'Please login to view messages' });
+    }
     const messages = await storage.getMessages(parseInt(req.params.id));
     res.json(messages);
   });
 
   app.post('/api/messages', async (req, res) => {
+    if (!req.isAuthenticated()) {
+      return res.status(401).json({ message: 'Please login to send messages' });
+    }
+
     const result = insertMessageSchema.safeParse(req.body);
     if (!result.success) {
       return res.status(400).json({ message: 'Invalid message data' });
