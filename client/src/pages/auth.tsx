@@ -22,7 +22,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Loader2, Shield, Users, Clock } from "lucide-react";
+import { Loader2 } from "lucide-react";
 
 type LoginData = Pick<InsertUser, "username" | "password">;
 
@@ -171,43 +171,22 @@ export default function AuthPage() {
 
         <div className="hidden md:block">
           <div className="h-full flex flex-col justify-center">
-            <div className="space-y-8">
+            <div className="space-y-4">
               <h2 className="text-2xl font-semibold">Why Join Us?</h2>
-              <div className="grid gap-6">
-                <div className="flex items-start space-x-4">
-                  <div className="p-2 bg-primary/10 rounded-lg">
-                    <Users className="h-6 w-6 text-primary" />
-                  </div>
-                  <div>
-                    <h3 className="font-medium">Community-Driven</h3>
-                    <p className="text-sm text-muted-foreground">
-                      Join a helpful community dedicated to reuniting lost items with their owners.
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-start space-x-4">
-                  <div className="p-2 bg-primary/10 rounded-lg">
-                    <Shield className="h-6 w-6 text-primary" />
-                  </div>
-                  <div>
-                    <h3 className="font-medium">Secure Platform</h3>
-                    <p className="text-sm text-muted-foreground">
-                      Your items and personal information are protected with top-notch security.
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-start space-x-4">
-                  <div className="p-2 bg-primary/10 rounded-lg">
-                    <Clock className="h-6 w-6 text-primary" />
-                  </div>
-                  <div>
-                    <h3 className="font-medium">Quick Response</h3>
-                    <p className="text-sm text-muted-foreground">
-                      Fast notifications and real-time updates when your items are found.
-                    </p>
-                  </div>
-                </div>
-              </div>
+              <ul className="space-y-2">
+                <li className="flex items-center text-muted-foreground">
+                  • Report lost items and help others find their belongings
+                </li>
+                <li className="flex items-center text-muted-foreground">
+                  • Connect with people who found your lost items
+                </li>
+                <li className="flex items-center text-muted-foreground">
+                  • Track the status of your reported items
+                </li>
+                <li className="flex items-center text-muted-foreground">
+                  • Get notified when someone finds your lost item
+                </li>
+              </ul>
             </div>
           </div>
         </div>
