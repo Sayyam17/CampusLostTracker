@@ -1,11 +1,10 @@
-import { useParams } from "wouter";
+import { useParams, useLocation } from "wouter";
 import { useAuth } from "@/hooks/use-auth";
 import { useMutation } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
 import { type InsertItem } from "@shared/schema";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import ItemForm from "@/components/item-form";
-import { useLocation } from "wouter";
 
 export default function ReportPage() {
   const { type } = useParams<{ type: string }>();
@@ -28,7 +27,7 @@ export default function ReportPage() {
         title: "Success",
         description: "Item reported successfully",
       });
-      setLocation("/");
+      setLocation("/dashboard");
     },
     onError: (error) => {
       toast({
@@ -40,7 +39,14 @@ export default function ReportPage() {
   });
 
   if (type !== "lost" && type !== "found") {
-    return <div>Invalid report type</div>;
+    return (
+      <div className="text-center py-12">
+        <h2 className="text-2xl font-semibold">Invalid Report Type</h2>
+        <p className="text-muted-foreground mt-2">
+          Please select either "lost" or "found" item type.
+        </p>
+      </div>
+    );
   }
 
   return (
