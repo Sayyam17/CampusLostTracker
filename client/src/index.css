@@ -3,11 +3,43 @@
 @tailwind utilities;
 
 @layer base {
-  * {
-    @apply border-border;
-  }
+  :root {
+    --background: 66 100% 97%;
+    --foreground: 168 39% 40%;
 
-  body {
-    @apply font-sans antialiased bg-background text-foreground;
+    --card: 66 100% 97%;
+    --card-foreground: 168 39% 40%;
+
+    --popover: 66 100% 97%;
+    --popover-foreground: 168 39% 40%;
+
+    --primary: 168 39% 40%;
+    --primary-foreground: 66 100% 97%;
+
+    --secondary: 97 43% 75%;
+    --secondary-foreground: 168 39% 40%;
+
+    --muted: 168 33% 73%;
+    --muted-foreground: 168 39% 30%;
+
+    --accent: 120 39% 75%;
+    --accent-foreground: 168 39% 40%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 66 100% 97%;
+
+    --border: 168 33% 73%;
+    --input: 168 33% 73%;
+    --ring: 168 39% 40%;
+
+    --radius: 0.5rem;
   }
+}
+
+* {
+  @apply border-border;
+}
+
+body {
+  @apply font-sans antialiased bg-background text-foreground;
 }
