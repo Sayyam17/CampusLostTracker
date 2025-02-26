@@ -1,45 +1,170 @@
-import { useMutation } from "@tanstack/react-query";
-import { useToast } from "@/hooks/use-toast";
-import { type InsertItem } from "@shared/schema";
-import { apiRequest, queryClient } from "@/lib/queryClient";
-import ItemForm from "@/components/item-form";
-import { useLocation } from "wouter";
+import { useQuery } from "@tanstack/react-query";
+import { type Item } from "@shared/schema";
+import { useAuth } from "@/hooks/use-auth";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Plus, Bell, MessageSquare } from "lucide-react";
+import { Link } from "wouter";
+import ItemCard from "@/components/item-card";
+import { motion } from "framer-motion";
 
 export default function Dashboard() {
-  const { toast } = useToast();
-  const [, setLocation] = useLocation();
+  const { user } = useAuth();
 
-  const mutation = useMutation({
-    mutationFn: async (data: InsertItem) => {
-      const res = await apiRequest("POST", "/api/items", data);
-      return res.json();
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/items"] });
-      toast({
-        title: "Success",
-        description: "Item reported successfully",
-      });
-      setLocation("/");
-    },
-    onError: (error) => {
-      toast({
-        variant: "destructive",
-        title: "Error",
-        description: error.message,
-      });
-    },
+  // Fetch user's items
+  const { data: userItems = [], isLoading: isLoadingItems } = useQuery<Item[]>({
+    queryKey: [`/api/users/${user?.id}/items`],
   });
 
+  // Fetch user's messages
+  const { data: unreadMessages = 0 } = useQuery<number>({
+    queryKey: [`/api/users/${user?.id}/messages/unread`],
+  });
+
+  const lostItems = userItems.filter(item => item.type === 'lost');
+  const foundItems = userItems.filter(item => item.type === 'found');
+
   return (
-    <div className="max-w-2xl mx-auto">
-      <h1 className="text-4xl font-bold mb-8">Report an Item</h1>
-      <div className="bg-card rounded-lg p-6">
-        <ItemForm
-          onSubmit={(data) => mutation.mutate(data)}
-          isSubmitting={mutation.isPending}
-        />
+    <div className="space-y-8">
+      {/* Welcome Section */}
+      <div className="flex justify-between items-center">
+        <div>
+          <h1 className="text-4xl font-bold">Welcome, {user?.username}!</h1>
+          <p className="text-muted-foreground mt-2">
+            Manage your lost and found items
+          </p>
+        </div>
+        <div className="flex gap-4">
+          <Link href="/chat">
+            <Button variant="outline" className="gap-2">
+              <MessageSquare className="h-4 w-4" />
+              Messages
+              {unreadMessages > 0 && (
+                <span className="bg-primary text-primary-foreground rounded-full px-2 py-0.5 text-xs">
+                  {unreadMessages}
+                </span>
+              )}
+            </Button>
+          </Link>
+          <Link href="/notifications">
+            <Button variant="outline" size="icon">
+              <Bell className="h-4 w-4" />
+            </Button>
+          </Link>
+        </div>
       </div>
+
+      {/* Quick Actions */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <Link href="/report/lost">
+          <Card className="hover:bg-muted/50 transition-colors cursor-pointer">
+            <CardContent className="p-6 flex items-center gap-4">
+              <div className="p-3 bg-destructive/10 rounded-lg">
+                <Plus className="h-6 w-6 text-destructive" />
+              </div>
+              <div>
+                <h3 className="font-semibold">Report Lost Item</h3>
+                <p className="text-sm text-muted-foreground">
+                  Submit details about your lost item
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+        </Link>
+        <Link href="/report/found">
+          <Card className="hover:bg-muted/50 transition-colors cursor-pointer">
+            <CardContent className="p-6 flex items-center gap-4">
+              <div className="p-3 bg-primary/10 rounded-lg">
+                <Plus className="h-6 w-6 text-primary" />
+              </div>
+              <div>
+                <h3 className="font-semibold">Report Found Item</h3>
+                <p className="text-sm text-muted-foreground">
+                  Help return a found item
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+        </Link>
+      </div>
+
+      {/* Items List */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Your Items</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <Tabs defaultValue="lost" className="space-y-4">
+            <TabsList>
+              <TabsTrigger value="lost">
+                Lost Items ({lostItems.length})
+              </TabsTrigger>
+              <TabsTrigger value="found">
+                Found Items ({foundItems.length})
+              </TabsTrigger>
+            </TabsList>
+            <TabsContent value="lost">
+              {isLoadingItems ? (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {[...Array(2)].map((_, i) => (
+                    <div
+                      key={i}
+                      className="h-[300px] rounded-lg bg-muted animate-pulse"
+                    />
+                  ))}
+                </div>
+              ) : lostItems.length === 0 ? (
+                <div className="text-center py-8">
+                  <p className="text-muted-foreground">No lost items reported</p>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {lostItems.map((item, index) => (
+                    <motion.div
+                      key={item.id}
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: index * 0.1 }}
+                    >
+                      <ItemCard item={item} />
+                    </motion.div>
+                  ))}
+                </div>
+              )}
+            </TabsContent>
+            <TabsContent value="found">
+              {isLoadingItems ? (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {[...Array(2)].map((_, i) => (
+                    <div
+                      key={i}
+                      className="h-[300px] rounded-lg bg-muted animate-pulse"
+                    />
+                  ))}
+                </div>
+              ) : foundItems.length === 0 ? (
+                <div className="text-center py-8">
+                  <p className="text-muted-foreground">No found items reported</p>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {foundItems.map((item, index) => (
+                    <motion.div
+                      key={item.id}
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: index * 0.1 }}
+                    >
+                      <ItemCard item={item} />
+                    </motion.div>
+                  ))}
+                </div>
+              )}
+            </TabsContent>
+          </Tabs>
+        </CardContent>
+      </Card>
     </div>
   );
 }

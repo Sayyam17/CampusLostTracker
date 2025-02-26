@@ -109,6 +109,41 @@ export async function registerRoutes(app: Express): Promise<Server> {
     res.json(items);
   });
 
+  // User's Items API
+  app.get('/api/users/:id/items', async (req, res) => {
+    if (!req.isAuthenticated()) {
+      return res.status(401).json({ message: 'Please login to view your items' });
+    }
+
+    // Only allow users to view their own items
+    if (req.user!.id !== parseInt(req.params.id)) {
+      return res.status(403).json({ message: 'Unauthorized' });
+    }
+
+    const items = await storage.getItems();
+    const userItems = items.filter(item => item.reportedBy === req.user!.username);
+    res.json(userItems);
+  });
+
+  // User's Unread Messages Count API
+  app.get('/api/users/:id/messages/unread', async (req, res) => {
+    if (!req.isAuthenticated()) {
+      return res.status(401).json({ message: 'Please login to view messages' });
+    }
+
+    if (req.user!.id !== parseInt(req.params.id)) {
+      return res.status(403).json({ message: 'Unauthorized' });
+    }
+
+    const messages = await storage.getMessages();
+    const unreadCount = messages.filter(
+      msg => msg.receiver === req.user!.username && !msg.read
+    ).length;
+
+    res.json(unreadCount);
+  });
+
+
   // Messages API
   app.get('/api/items/:id/messages', async (req, res) => {
     if (!req.isAuthenticated()) {
