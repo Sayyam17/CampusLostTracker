@@ -37,7 +37,9 @@ export default function AuthPage() {
   }, [user, setLocation]);
 
   const loginForm = useForm<LoginData>({
-    resolver: zodResolver(insertUserSchema.pick({ username: true, password: true })),
+    resolver: zodResolver(
+      insertUserSchema.pick({ username: true, password: true }),
+    ),
     defaultValues: {
       username: "",
       password: "",
@@ -57,7 +59,7 @@ export default function AuthPage() {
       <div className="w-full max-w-4xl grid md:grid-cols-2 gap-8 p-4">
         <div className="space-y-6">
           <div>
-            <h1 className="text-4xl font-bold">Welcome to CampusReunite</h1>
+            <h1 className="text-4xl font-bold">Welcome to CampusReunite!</h1>
             <p className="text-muted-foreground mt-2">
               Join our community to help reunite lost items with their owners.
             </p>
@@ -73,7 +75,12 @@ export default function AuthPage() {
 
                 <TabsContent value="login" className="mt-4">
                   <Form {...loginForm}>
-                    <form onSubmit={loginForm.handleSubmit((data) => loginMutation.mutate(data))} className="space-y-4">
+                    <form
+                      onSubmit={loginForm.handleSubmit((data) =>
+                        loginMutation.mutate(data),
+                      )}
+                      className="space-y-4"
+                    >
                       <FormField
                         control={loginForm.control}
                         name="username"
@@ -120,7 +127,12 @@ export default function AuthPage() {
 
                 <TabsContent value="register" className="mt-4">
                   <Form {...registerForm}>
-                    <form onSubmit={registerForm.handleSubmit((data) => registerMutation.mutate(data))} className="space-y-4">
+                    <form
+                      onSubmit={registerForm.handleSubmit((data) =>
+                        registerMutation.mutate(data),
+                      )}
+                      className="space-y-4"
+                    >
                       <FormField
                         control={registerForm.control}
                         name="username"
