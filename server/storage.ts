@@ -1,8 +1,17 @@
-import { Item, InsertItem, Message, InsertMessage } from "@shared/schema";
+import { Item, InsertItem, Message, InsertMessage, User, InsertUser } from "@shared/schema";
 import { writeFile } from "fs/promises";
 import { join } from "path";
+import session from "express-session";
+import createMemoryStore from "memorystore";
+
+const MemoryStore = createMemoryStore(session);
 
 export interface IStorage {
+  // Users
+  getUser(id: number): Promise<User | undefined>;
+  getUserByUsername(username: string): Promise<User | undefined>;
+  createUser(user: InsertUser): Promise<User>;
+
   // Items
   getItems(): Promise<Item[]>;
   getItem(id: number): Promise<Item | undefined>;
@@ -14,17 +23,29 @@ export interface IStorage {
   // Messages
   getMessages(itemId: number): Promise<Message[]>;
   createMessage(message: InsertMessage): Promise<Message>;
+
+  // Session
+  sessionStore: session.Store;
 }
 
 export class MemStorage implements IStorage {
   private items: Map<number, Item>;
   private messages: Map<number, Message>;
+  private users: Map<number, User>;
+  private usernames: Map<string, number>;
+  private userId: number = 1;
   private itemId: number = 1;
   private messageId: number = 1;
+  sessionStore: session.Store;
 
   constructor() {
     this.items = new Map();
     this.messages = new Map();
+    this.users = new Map();
+    this.usernames = new Map();
+    this.sessionStore = new MemoryStore({
+      checkPeriod: 86400000 // prune expired entries every 24h
+    });
   }
 
   async uploadImage(file: Express.Multer.File): Promise<string> {
@@ -34,6 +55,28 @@ export class MemStorage implements IStorage {
 
     await writeFile(filepath, file.buffer);
     return `/uploads/${filename}`;
+  }
+
+  async getUser(id: number): Promise<User | undefined> {
+    return this.users.get(id);
+  }
+
+  async getUserByUsername(username: string): Promise<User | undefined> {
+    const userId = this.usernames.get(username);
+    if (userId === undefined) return undefined;
+    return this.users.get(userId);
+  }
+
+  async createUser(insertUser: InsertUser): Promise<User> {
+    const id = this.userId++;
+    const user: User = {
+      ...insertUser,
+      id,
+      createdAt: new Date()
+    };
+    this.users.set(id, user);
+    this.usernames.set(user.username, id);
+    return user;
   }
 
   async getItems(): Promise<Item[]> {
