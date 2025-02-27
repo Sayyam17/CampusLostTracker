@@ -45,37 +45,6 @@ export default function AboutPage() {
         </Card>
       </div>
 
-      {/* Most Commonly Lost Items */}
-      <Card className="mt-8">
-        <CardHeader>
-          <CardTitle>Most Commonly Lost Items</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="grid grid-cols-5 gap-4 text-center">
-            <div className="flex flex-col items-center">
-              <img src="https://i.ibb.co/k5YLYcs/keys.jpg" alt="Keys" className="w-24 h-24 object-cover rounded-md mb-2" />
-              <span>Keys</span>
-            </div>
-            <div className="flex flex-col items-center">
-              <img src="https://i.ibb.co/Jd1VMGZ/wallet.jpg" alt="Wallets" className="w-24 h-24 object-cover rounded-md mb-2" />
-              <span>Wallets</span>
-            </div>
-            <div className="flex flex-col items-center">
-              <img src="https://i.ibb.co/0rXpYL9/phone.jpg" alt="Phones" className="w-24 h-24 object-cover rounded-md mb-2" />
-              <span>Phones</span>
-            </div>
-            <div className="flex flex-col items-center">
-              <img src="https://i.ibb.co/2jW9vV3/laptop.jpg" alt="Laptops" className="w-24 h-24 object-cover rounded-md mb-2" />
-              <span>Laptops</span>
-            </div>
-            <div className="flex flex-col items-center">
-              <img src="https://i.ibb.co/SJt6z4P/glasses.jpg" alt="Glasses" className="w-24 h-24 object-cover rounded-md mb-2" />
-              <span>Glasses</span>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-
       <Card className="mt-8">
         <CardHeader>
           <CardTitle>Contact Us</CardTitle>
