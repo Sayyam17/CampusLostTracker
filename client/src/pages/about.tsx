@@ -1,4 +1,3 @@
-
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Mail, MapPin, Phone } from "lucide-react";
 
@@ -59,24 +58,24 @@ export default function AboutPage() {
         <CardContent>
           <div className="grid grid-cols-5 gap-4 text-center">
             <div className="flex flex-col items-center">
-              <img src="https://images.pexels.com/photos/333837/pexels-photo-333837.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Keys" className="w-29 h-25 object-cover rounded-md mb-2" />
+              <img src="https://images.pexels.com/photos/333837/pexels-photo-333837.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Keys" className="w-24 h-24 object-cover rounded-md mb-2" />
               <span>Keys</span>
             </div>
-            
+
             <div className="flex flex-col items-center">
-              <img src="https://i.etsystatic.com/36437624/r/il/7a12b5/3980762546/il_fullxfull.3980762546_go04.jpg" alt="Wallets" className="w-25 h-25 object-cover rounded-md mb-2" />
+              <img src="https://i.etsystatic.com/36437624/r/il/7a12b5/3980762546/il_fullxfull.3980762546_go04.jpg" alt="Wallets" className="w-24 h-24 object-cover rounded-md mb-2" />
               <span>Wallets</span>
             </div>
             <div className="flex flex-col items-center">
-              <img src="https://c0.lestechnophiles.com/images.frandroid.com/wp-content/uploads/2022/03/iphone-14-pro-trailer-apple-1-31-screenshot.jpg?resize=1600,900&key=3b640383&watermark" alt="Phones" className="w-25 h-25 object-cover rounded-md mb-2" />
+              <img src="https://c0.lestechnophiles.com/images.frandroid.com/wp-content/uploads/2022/03/iphone-14-pro-trailer-apple-1-31-screenshot.jpg?resize=1600,900&key=3b640383&watermark" alt="Phones" className="w-24 h-24 object-cover rounded-md mb-2" />
               <span>Phones</span>
             </div>
             <div className="flex flex-col items-center">
-              <img src="https://img.freepik.com/premium-photo/sleek-stainless-steel-water-bottle-illuminated-against-dark-background_658005-34594.jpg" alt="Bottles" className="w-29 h-24 object-cover rounded-md mb-2" />
+              <img src="https://img.freepik.com/premium-photo/sleek-stainless-steel-water-bottle-illuminated-against-dark-background_658005-34594.jpg" alt="Bottles" className="w-24 h-24 object-cover rounded-md mb-2" />
               <span>Bottles</span>
             </div>
             <div className="flex flex-col items-center">
-              <img src="https://png.pngtree.com/background/20230518/original/pngtree-pair-of-black-glasses-resting-on-a-dark-surface-picture-image_2649553.jpg" alt="Glasses" className="w-29 h-25 object-cover rounded-md mb-2" />
+              <img src="https://png.pngtree.com/background/20230518/original/pngtree-pair-of-black-glasses-resting-on-a-dark-surface-picture-image_2649553.jpg" alt="Glasses" className="w-24 h-24 object-cover rounded-md mb-2" />
               <span>Glasses</span>
             </div>
           </div>
