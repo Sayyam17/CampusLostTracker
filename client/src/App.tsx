@@ -11,6 +11,7 @@ import ReportPage from "@/pages/report";
 import Dashboard from "@/pages/dashboard";
 import Item from "@/pages/item";
 import Chat from "@/pages/chat";
+import AboutPage from "@/pages/about";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -21,6 +22,7 @@ function Router() {
         <Switch>
           <Route path="/" component={Home} />
           <Route path="/auth" component={AuthPage} />
+          <Route path="/about" component={AboutPage} />
           <ProtectedRoute path="/dashboard" component={Dashboard} />
           <ProtectedRoute path="/report/:type" component={ReportPage} />
           <ProtectedRoute path="/items/:id" component={Item} />
