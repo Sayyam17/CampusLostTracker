@@ -27,11 +27,11 @@ export default function AboutPage() {
             <CardTitle>Our Mission</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div className="rounded-lg overflow-hidden mb-4">
+            <div className="mb-4 rounded-lg overflow-hidden h-40">
               <img 
-                src="https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-4.0.3&auto=format&fit=crop&w=750&q=80" 
-                alt="Happy students reconnected with their belongings" 
-                className="w-full h-48 object-cover"
+                src="https://img.freepik.com/free-vector/people-searching-lost-items_23-2148888782.jpg" 
+                alt="Lost and Found Mission" 
+                className="w-full h-full object-cover"
               />
             </div>
             <p>
@@ -51,11 +51,11 @@ export default function AboutPage() {
             <CardTitle>How It Works</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="rounded-lg overflow-hidden mb-4">
+            <div className="mb-4 rounded-lg overflow-hidden h-40">
               <img 
-                src="https://images.unsplash.com/photo-1517842645767-c639042777db?ixlib=rb-4.0.3&auto=format&fit=crop&w=750&q=80" 
-                alt="Lost and Found Process" 
-                className="w-full h-48 object-cover"
+                src="https://img.freepik.com/free-vector/found-concept-illustration_114360-1407.jpg" 
+                alt="How CampusReunite Works" 
+                className="w-full h-full object-cover"
               />
             </div>
             <ol className="list-decimal pl-5 space-y-2">
