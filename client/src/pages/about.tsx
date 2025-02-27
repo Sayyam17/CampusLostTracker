@@ -92,14 +92,44 @@ export default function AboutPage() {
           <CardTitle>Most Commonly Lost Items</CardTitle>
         </CardHeader>
         <CardContent>
-          <ul className="list-disc pl-5 space-y-2">
-            <li>Wallets</li>
-            <li>Phones</li>
-            <li>Laptops</li>
-            <li>Books</li>
-            <li>Keys</li>
-            <li>Sunglasses</li>
-          </ul>
+          <div className="bg-muted/30 p-4 rounded-lg">
+            <div className="grid grid-cols-5 gap-4 text-center">
+              <div className="flex flex-col items-center">
+                <div className="h-24 w-24 bg-background rounded-lg p-2 flex items-center justify-center mb-2">
+                  <img src="https://img.freepik.com/free-vector/house-keys-with-keychain_107791-13246.jpg" alt="Keys" className="max-h-full max-w-full object-contain" />
+                </div>
+                <span className="text-sm font-medium">Keys</span>
+              </div>
+              
+              <div className="flex flex-col items-center">
+                <div className="h-24 w-24 bg-background rounded-lg p-2 flex items-center justify-center mb-2">
+                  <img src="https://img.freepik.com/free-vector/realistic-wallet-composition-with-isolated-image-purse-with-credit-cards-banknotes-coins-illustration_1284-65000.jpg" alt="Wallets" className="max-h-full max-w-full object-contain" />
+                </div>
+                <span className="text-sm font-medium">Wallets</span>
+              </div>
+              
+              <div className="flex flex-col items-center">
+                <div className="h-24 w-24 bg-background rounded-lg p-2 flex items-center justify-center mb-2">
+                  <img src="https://img.freepik.com/free-vector/realistic-smartphone-device_52683-29765.jpg" alt="Phones" className="max-h-full max-w-full object-contain" />
+                </div>
+                <span className="text-sm font-medium">Phones</span>
+              </div>
+              
+              <div className="flex flex-col items-center">
+                <div className="h-24 w-24 bg-background rounded-lg p-2 flex items-center justify-center mb-2">
+                  <img src="https://img.freepik.com/free-vector/realistic-front-view-laptop-mockup_52683-35583.jpg" alt="Laptops" className="max-h-full max-w-full object-contain" />
+                </div>
+                <span className="text-sm font-medium">Laptops</span>
+              </div>
+              
+              <div className="flex flex-col items-center">
+                <div className="h-24 w-24 bg-background rounded-lg p-2 flex items-center justify-center mb-2">
+                  <img src="https://img.freepik.com/free-vector/realistic-books-arrangement_23-2148883762.jpg" alt="Books" className="max-h-full max-w-full object-contain" />
+                </div>
+                <span className="text-sm font-medium">Glasses</span>
+              </div>
+            </div>
+          </div>
         </CardContent>
       </Card>
 
