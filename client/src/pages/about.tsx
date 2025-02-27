@@ -1,4 +1,3 @@
-
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Mail, MapPin, Phone } from "lucide-react";
 
@@ -85,6 +84,22 @@ export default function AboutPage() {
               </div>
             </div>
           </div>
+        </CardContent>
+      </Card>
+
+      <Card className="mt-8">
+        <CardHeader>
+          <CardTitle>Most Commonly Lost Items</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <ul className="list-disc pl-5 space-y-2">
+            <li>Wallets</li>
+            <li>Phones</li>
+            <li>Laptops</li>
+            <li>Books</li>
+            <li>Keys</li>
+            <li>Sunglasses</li>
+          </ul>
         </CardContent>
       </Card>
 
