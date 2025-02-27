@@ -5,18 +5,9 @@ import { Mail, MapPin, Phone } from "lucide-react";
 export default function AboutPage() {
   return (
     <div className="space-y-8">
-      {/* Banner Section */}
-      <section className="relative overflow-hidden rounded-lg">
-        <div className="relative">
-          <img 
-            src="https://i.ibb.co/jJCB0NY/reconnect-with-belongings-banner.jpg" 
-            alt="Reconnect with Your Belongings" 
-            className="w-full object-cover rounded-lg"
-          />
-          <div className="absolute inset-0 flex items-center justify-center bg-black/30">
-            <h1 className="text-4xl md:text-5xl font-bold text-white">Reconnect with Your Belongings</h1>
-          </div>
-        </div>
+      {/* Page Title */}
+      <section className="py-8 bg-muted rounded-lg text-center">
+        <h1 className="text-4xl md:text-5xl font-bold">Reconnect with Your Belongings</h1>
       </section>
 
       <section className="text-center max-w-3xl mx-auto">
