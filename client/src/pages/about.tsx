@@ -1,4 +1,3 @@
-
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Mail, MapPin, Phone } from "lucide-react";
 
@@ -6,7 +5,7 @@ export default function AboutPage() {
   return (
     <div className="space-y-8">
       <section className="text-center max-w-3xl mx-auto">
-        <h1 className="text-4xl font-bold mb-4">About CampusReunite</h1>
+        <h1 className="text-4xl font-bold mb-4"> CampusReunite</h1>
         <p className="text-muted-foreground mb-8">
           Connecting people with their lost belongings on campus.
         </p>
@@ -19,13 +18,16 @@ export default function AboutPage() {
           </CardHeader>
           <CardContent className="space-y-4">
             <p>
-              CampusReunite was founded with a simple yet powerful mission: to help reunite people with their lost belongings on campus. 
-              We understand how stressful it can be to lose something important, which is why we've created this platform to make the 
-              recovery process easier and more efficient.
+              CampusReunite was founded with a simple yet powerful mission: to
+              help reunite people with their lost belongings on campus. We
+              understand how stressful it can be to lose something important,
+              which is why we've created this platform to make the recovery
+              process easier and more efficient.
             </p>
             <p>
-              Our platform serves as a centralized hub where students, faculty, and staff can report lost items or submit found items, 
-              helping to connect the right items with their rightful owners.
+              Our platform serves as a centralized hub where students, faculty,
+              and staff can report lost items or submit found items, helping to
+              connect the right items with their rightful owners.
             </p>
           </CardContent>
         </Card>
@@ -57,8 +59,9 @@ export default function AboutPage() {
               <div>
                 <h3 className="font-medium">Campus Location</h3>
                 <p className="text-muted-foreground">
-                  Student Center, Room 101<br />
-                  University Campus
+                  E Building 216
+                  <br />
+                  Vishwakarma Institute of Technology
                 </p>
               </div>
             </div>
@@ -68,7 +71,8 @@ export default function AboutPage() {
               <div>
                 <h3 className="font-medium">Email</h3>
                 <p className="text-muted-foreground">
-                  support@campusreunite.edu<br />
+                  jainsayyam1710@gmail.com
+                  <br />
                   help@campusreunite.edu
                 </p>
               </div>
@@ -79,8 +83,9 @@ export default function AboutPage() {
               <div>
                 <h3 className="font-medium">Phone</h3>
                 <p className="text-muted-foreground">
-                  (555) 123-4567<br />
-                  Mon-Fri: 9AM-5PM
+                  7774010008
+                  <br />
+                  1234567890
                 </p>
               </div>
             </div>
