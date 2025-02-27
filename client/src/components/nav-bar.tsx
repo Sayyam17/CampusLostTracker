@@ -26,8 +26,10 @@ export default function NavBar() {
       <div className="container mx-auto px-4">
         <div className="flex h-16 items-center justify-between">
           <div className="flex items-center space-x-8">
-            <Link href="/about" className="text-2xl font-bold bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
+            <Link href="/about">
+              <a className="text-2xl font-bold bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
                 CampusReunite
+              </a>
             </Link>
             <div className="hidden md:flex space-x-4">
               {navItems.map(({ href, label }) => (
