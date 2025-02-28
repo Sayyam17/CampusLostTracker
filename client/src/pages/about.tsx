@@ -10,7 +10,7 @@ export default function AboutPage() {
       </section>
 
       <section className="text-center max-w-3xl mx-auto">
-        <h1 className="text-4xl font-bold mb-4">About CampusReunite</h1>
+        <h1 className="text-4xl font-bold mb-4">CampusReunite</h1>
         <p className="text-muted-foreground mb-8">
           Connecting people with their lost belongings on campus.
         </p>
@@ -93,8 +93,9 @@ export default function AboutPage() {
               <div>
                 <h3 className="font-medium">Campus Location</h3>
                 <p className="text-muted-foreground">
-                  Student Center, Room 101<br />
-                  University Campus
+                  E Building -216 <br />
+                  Vishwakarma Institute of Technology<br />
+                  Pune, Maharashtra, India
                 </p>
               </div>
             </div>
@@ -103,8 +104,8 @@ export default function AboutPage() {
               <div>
                 <h3 className="font-medium">Email</h3>
                 <p className="text-muted-foreground">
-                  info@campusreunite.edu<br />
-                  support@campusreunite.edu
+                  jainsayyam1710@gmail.com<br />
+                
                 </p>
               </div>
             </div>
@@ -113,8 +114,9 @@ export default function AboutPage() {
               <div>
                 <h3 className="font-medium">Phone</h3>
                 <p className="text-muted-foreground">
-                  (555) 123-4567<br />
-                  Mon-Fri, 9AM-5PM
+                  7774010008<br />
+                  8446632631
+                  
                 </p>
               </div>
             </div>
