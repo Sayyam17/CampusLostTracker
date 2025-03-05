@@ -95,8 +95,109 @@ export function calculateDistance(
 /**
  * Convert degrees to radians
  */
+import { log } from './vite';
+import axios from 'axios';
+
 function deg2rad(deg: number): number {
   return deg * (Math.PI / 180);
+}
+
+/**
+ * Calculate distance between two coordinates using Haversine formula
+ */
+function getDistance(lat1: number, lon1: number, lat2: number, lon2: number): number {
+  const R = 6371; // Radius of the earth in km
+  const dLat = deg2rad(lat2 - lat1);
+  const dLon = deg2rad(lon2 - lon1);
+  const a = 
+    Math.sin(dLat/2) * Math.sin(dLat/2) +
+    Math.cos(deg2rad(lat1)) * Math.cos(deg2rad(lat2)) * 
+    Math.sin(dLon/2) * Math.sin(dLon/2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)); 
+  const d = R * c; // Distance in km
+  return d;
+}
+
+/**
+ * Check if two locations are similar based on name or coordinates
+ */
+export function areSimilarLocations(location1: string, location2: string): boolean {
+  // Direct string comparison with some normalization
+  const norm1 = location1.toLowerCase().replace(/\s+/g, ' ').trim();
+  const norm2 = location2.toLowerCase().replace(/\s+/g, ' ').trim();
+  
+  // If exact match after normalization
+  if (norm1 === norm2) return true;
+  
+  // Check for common substrings (building names, etc.)
+  const words1 = norm1.split(/\s+/);
+  const words2 = norm2.split(/\s+/);
+  
+  // Count significant matching words
+  const significantWords = ['library', 'building', 'hall', 'center', 'room', 'campus'];
+  
+  let matchingSignificantWords = 0;
+  for (const word of significantWords) {
+    if (norm1.includes(word) && norm2.includes(word)) {
+      matchingSignificantWords++;
+    }
+  }
+  
+  // If they share multiple significant location words
+  if (matchingSignificantWords >= 2) return true;
+  
+  // Check for partial matches
+  const commonWords = words1.filter(word => words2.includes(word) && word.length > 3);
+  if (commonWords.length >= 2) return true;
+  
+  return false;
+}
+
+/**
+ * Get coordinates from a location string using geocoding
+ */
+export async function getCoordinates(location: string): Promise<{
+  success: boolean;
+  lat?: number;
+  lng?: number;
+  formatted_address?: string;
+}> {
+  try {
+    // Default campus coordinates if no API key
+    if (!process.env.GEOCODING_API_KEY) {
+      return {
+        success: true,
+        lat: 40.7128, // Default coordinates (example: NYC)
+        lng: -74.0060,
+        formatted_address: location
+      };
+    }
+    
+    const response = await axios.get(
+      'https://maps.googleapis.com/maps/api/geocode/json',
+      {
+        params: {
+          address: `${location}, campus`,
+          key: process.env.GEOCODING_API_KEY
+        }
+      }
+    );
+    
+    if (response.data.status !== 'OK' || response.data.results.length === 0) {
+      return { success: false };
+    }
+    
+    const result = response.data.results[0];
+    return {
+      success: true,
+      lat: result.geometry.location.lat,
+      lng: result.geometry.location.lng,
+      formatted_address: result.formatted_address
+    };
+  } catch (error) {
+    log(`Geocoding error: ${(error as Error).message}`, 'location');
+    return { success: false };
+  }
 }
 
 /**
@@ -142,6 +243,13 @@ export async function getNearbyPlaces(lat: number, lng: number, radius: number =
 /**
  * Provide default campus location when geocoding fails
  */
+export function getDefaultCampusLocation() {
+  return {
+    lat: 40.7128, // Default coordinates (example: NYC)
+    lng: -74.0060,
+    name: 'Campus Center'
+  };
+}
 function defaultCampusLocation(originalLocation: string): GeocodeResult {
   // Default campus coordinates
   return {

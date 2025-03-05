@@ -1,10 +1,149 @@
 
 import { log } from './vite';
 import { storage } from './storage';
-import { areSimilarLocations } from './location-service';
+import { areSimilarLocations, getCoordinates } from './location-service';
 import { type Item } from '@shared/schema';
 import { analyzeImage, suggestItemCategory } from './image-recognition';
 import { queueEmail } from './email-service';
+
+/**
+ * Calculate similarity score between two items
+ */
+function calculateSimilarity(lostItem: Item, foundItem: Item): number {
+  let score = 0;
+  
+  // Title and description similarity (basic word matching)
+  const lostWords = (lostItem.title + ' ' + lostItem.description).toLowerCase().split(/\s+/);
+  const foundWords = (foundItem.title + ' ' + foundItem.description).toLowerCase().split(/\s+/);
+  
+  // Count matching words
+  const uniqueLostWords = [...new Set(lostWords)];
+  const uniqueFoundWords = [...new Set(foundWords)];
+  
+  // Calculate word overlap
+  const matchingWords = uniqueLostWords.filter(word => 
+    uniqueFoundWords.includes(word) && word.length > 3
+  ).length;
+  
+  // Base similarity on matching words
+  score += matchingWords * 10;
+  
+  // Location similarity
+  if (lostItem.location && foundItem.location) {
+    if (lostItem.location.toLowerCase() === foundItem.location.toLowerCase()) {
+      score += 30; // Exact location match
+    } else if (areSimilarLocations(lostItem.location, foundItem.location)) {
+      score += 20; // Similar location
+    }
+  }
+  
+  // Category similarity
+  if (lostItem.category && foundItem.category && 
+      lostItem.category.toLowerCase() === foundItem.category.toLowerCase()) {
+    score += 20;
+  }
+  
+  // Time proximity (items reported within a week of each other)
+  const lostTime = new Date(lostItem.reportedAt).getTime();
+  const foundTime = new Date(foundItem.reportedAt).getTime();
+  const daysDifference = Math.abs(lostTime - foundTime) / (1000 * 60 * 60 * 24);
+  
+  if (daysDifference < 7) {
+    score += Math.max(0, 10 - daysDifference); // More points for closer dates
+  }
+  
+  return Math.min(100, score); // Cap at 100
+}
+
+/**
+ * Process a new item and find potential matches
+ */
+export async function processNewItem(item: Item): Promise<void> {
+  try {
+    // Only process lost or found items
+    if (item.type !== 'lost' && item.type !== 'found') {
+      return;
+    }
+    
+    // Get items of the opposite type
+    const allItems = await storage.getItems();
+    const oppositeType = item.type === 'lost' ? 'found' : 'lost';
+    const potentialMatches = allItems.filter(i => i.type === oppositeType);
+    
+    // Calculate similarity scores
+    const matchResults = potentialMatches.map(potentialMatch => ({
+      item: potentialMatch,
+      score: calculateSimilarity(
+        item.type === 'lost' ? item : potentialMatch,
+        item.type === 'found' ? item : potentialMatch
+      )
+    }));
+    
+    // Sort by score (highest first)
+    matchResults.sort((a, b) => b.score - a.score);
+    
+    // Get top matches (score > 30)
+    const topMatches = matchResults.filter(m => m.score > 30);
+    
+    // Store matches in database
+    for (const match of topMatches) {
+      await storage.createItemMatch(
+        item.id,
+        match.item.id,
+        match.score
+      );
+    }
+    
+    // Send email notification for high matches (score > 70)
+    const highMatches = matchResults.filter(m => m.score > 70);
+    if (highMatches.length > 0) {
+      // Get users to notify
+      const reportedByUsername = item.reportedBy;
+      const matchUsernames = highMatches.map(m => m.item.reportedBy);
+      
+      // Send emails
+      for (const username of [reportedByUsername, ...matchUsernames]) {
+        // Queue email notification
+        queueEmail({
+          recipient: username,
+          subject: 'Potential item match found!',
+          body: `We found a potential match for your ${item.type === 'lost' ? 'lost' : 'found'} item. 
+                Please check your dashboard for more details.`,
+          priority: 'high'
+        });
+      }
+    }
+    
+    log(`Processed ${item.type} item ${item.id} and found ${topMatches.length} potential matches`, 'recommendation');
+  } catch (error) {
+    log(`Error processing new item: ${(error as Error).message}`, 'recommendation');
+  }
+}
+
+/**
+ * Get recommended matches for an item
+ */
+export async function getRecommendations(itemId: number): Promise<Item[]> {
+  try {
+    const matches = await storage.getItemMatches(itemId);
+    return matches.map((match: any) => ({
+      id: match.id,
+      title: match.title,
+      description: match.description,
+      type: match.type,
+      status: match.status,
+      location: match.location,
+      imageUrl: match.image_url,
+      reportedBy: match.reported_by,
+      reportedAt: match.reported_at,
+      category: match.category,
+      matchScore: match.match_score
+    }));
+  } catch (error) {
+    log(`Error getting recommendations: ${(error as Error).message}`, 'recommendation');
+    return [];
+  }
+}
 
 interface RecommendationResult {
   matchedItems: Item[];
