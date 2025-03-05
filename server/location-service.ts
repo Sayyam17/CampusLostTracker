@@ -1,222 +1,44 @@
 
-import axios from 'axios';
-import { log } from './vite';
+import { db } from './db';
+import { items } from '@shared/schema';
+import { eq, and, or, like, gte, lte } from 'drizzle-orm';
 
-const GEOCODING_API_KEY = process.env.GEOCODING_API_KEY || '';
-const GEOCODING_API_URL = 'https://maps.googleapis.com/maps/api/geocode/json';
-
-// Map coordinates cache to avoid repeated API calls
-const coordinatesCache = new Map<string, { lat: number; lng: number }>();
-
-interface GeocodeResult {
-  lat: number;
-  lng: number;
-  formattedAddress: string;
-  success: boolean;
+interface Coordinates {
+  latitude: number;
+  longitude: number;
 }
 
-/**
- * Get coordinates for a location string
- */
-export async function getCoordinates(location: string): Promise<GeocodeResult> {
-  try {
-    // Check cache first
-    if (coordinatesCache.has(location)) {
-      const cachedCoords = coordinatesCache.get(location)!;
-      return {
-        lat: cachedCoords.lat,
-        lng: cachedCoords.lng,
-        formattedAddress: location,
-        success: true
-      };
-    }
-    
-    // If no API key, return default campus coordinates
-    if (!GEOCODING_API_KEY) {
-      log('Geocoding API key not configured, using default coordinates', 'location');
-      return defaultCampusLocation(location);
-    }
-    
-    // Make API request to geocoding service
-    const response = await axios.get(GEOCODING_API_URL, {
-      params: {
-        address: location,
-        key: GEOCODING_API_KEY
-      }
-    });
-    
-    if (response.data.status !== 'OK' || !response.data.results.length) {
-      log(`Geocoding failed for location: ${location}`, 'location');
-      return defaultCampusLocation(location);
-    }
-    
-    const result = response.data.results[0];
-    const coordinates = {
-      lat: result.geometry.location.lat,
-      lng: result.geometry.location.lng
-    };
-    
-    // Cache the result
-    coordinatesCache.set(location, coordinates);
-    
-    return {
-      ...coordinates,
-      formattedAddress: result.formatted_address,
-      success: true
-    };
-  } catch (error) {
-    log(`Geocoding error: ${(error as Error).message}`, 'location');
-    return defaultCampusLocation(location);
-  }
+export async function findNearbyItems(coordinates: Coordinates, radiusInKm: number = 1) {
+  // For a proper implementation, you would need to add latitude/longitude columns to your items table
+  // This is a simplified example
+  
+  // Haversine formula could be implemented in SQL or in this function
+  // For now, we'll return a mock implementation
+  
+  const items = await db.query.items.findMany({
+    where: and(
+      // This would be replaced with actual geo queries
+      eq(items.status, 'open')
+    ),
+    orderBy: items.reportedAt,
+  });
+  
+  return items;
 }
 
-/**
- * Calculate distance between two coordinates in kilometers (Haversine formula)
- */
-export function calculateDistance(
-  lat1: number,
-  lng1: number,
-  lat2: number,
-  lng2: number
-): number {
-  const R = 6371; // Earth's radius in km
-  const dLat = deg2rad(lat2 - lat1);
-  const dLng = deg2rad(lng2 - lng1);
+export function calculateDistance(coord1: Coordinates, coord2: Coordinates): number {
+  // Haversine formula implementation to calculate distance between two points
+  const R = 6371; // Radius of the Earth in km
+  const dLat = (coord2.latitude - coord1.latitude) * Math.PI / 180;
+  const dLon = (coord2.longitude - coord1.longitude) * Math.PI / 180;
   
-  const a =
-    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-    Math.cos(deg2rad(lat1)) * Math.cos(deg2rad(lat2)) *
-    Math.sin(dLng / 2) * Math.sin(dLng / 2);
+  const a = 
+    Math.sin(dLat/2) * Math.sin(dLat/2) +
+    Math.cos(coord1.latitude * Math.PI / 180) * Math.cos(coord2.latitude * Math.PI / 180) * 
+    Math.sin(dLon/2) * Math.sin(dLon/2);
   
-  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-  return R * c;
-}
-
-/**
- * Convert degrees to radians
- */
-function deg2rad(deg: number): number {
-  return deg * (Math.PI / 180);
-}
-
-/**
- * Get nearby places of interest
- */
-export async function getNearbyPlaces(lat: number, lng: number, radius: number = 500): Promise<string[]> {
-  try {
-    // Default places if no API key
-    if (!process.env.PLACES_API_KEY) {
-      return [
-        'University Center',
-        'Main Library',
-        'Student Union',
-        'Science Building',
-        'Campus Cafe'
-      ];
-    }
-    
-    const response = await axios.get(
-      'https://maps.googleapis.com/maps/api/place/nearbysearch/json',
-      {
-        params: {
-          location: `${lat},${lng}`,
-          radius,
-          key: process.env.PLACES_API_KEY
-        }
-      }
-    );
-    
-    if (response.data.status !== 'OK') {
-      return [];
-    }
-    
-    return response.data.results
-      .slice(0, 10)
-      .map((place: any) => place.name);
-  } catch (error) {
-    log(`Failed to get nearby places: ${(error as Error).message}`, 'location');
-    return [];
-  }
-}
-
-/**
- * Provide default campus location when geocoding fails
- */
-function defaultCampusLocation(originalLocation: string): GeocodeResult {
-  // Default campus coordinates
-  return {
-    lat: 34.0224,   // Default latitude
-    lng: -118.2851, // Default longitude
-    formattedAddress: originalLocation,
-    success: false
-  };
-}
-
-/**
- * Normalize location strings for better matching
- */
-export function normalizeLocation(location: string): string {
-  return location
-    .toLowerCase()
-    .replace(/\s+/g, ' ')
-    .trim()
-    .replace(/building|hall|room|floor|level/g, '')
-    .trim();
-}
-
-/**
- * Check if two locations might be the same place
- */
-export function areSimilarLocations(location1: string, location2: string): boolean {
-  const norm1 = normalizeLocation(location1);
-  const norm2 = normalizeLocation(location2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+  const distance = R * c; // Distance in km
   
-  // Exact match
-  if (norm1 === norm2) return true;
-  
-  // Check if one contains the other
-  if (norm1.includes(norm2) || norm2.includes(norm1)) return true;
-  
-  // Calculate string similarity using Levenshtein distance
-  const distance = levenshteinDistance(norm1, norm2);
-  const maxLength = Math.max(norm1.length, norm2.length);
-  
-  // If the strings are more than 70% similar, consider them as matching
-  return distance / maxLength < 0.3;
-}
-
-/**
- * Calculate Levenshtein distance between two strings
- */
-function levenshteinDistance(str1: string, str2: string): number {
-  const m = str1.length;
-  const n = str2.length;
-  
-  const dp: number[][] = Array(m + 1)
-    .fill(null)
-    .map(() => Array(n + 1).fill(0));
-  
-  for (let i = 0; i <= m; i++) {
-    dp[i][0] = i;
-  }
-  
-  for (let j = 0; j <= n; j++) {
-    dp[0][j] = j;
-  }
-  
-  for (let i = 1; i <= m; i++) {
-    for (let j = 1; j <= n; j++) {
-      if (str1[i - 1] === str2[j - 1]) {
-        dp[i][j] = dp[i - 1][j - 1];
-      } else {
-        dp[i][j] = 1 + Math.min(
-          dp[i - 1][j],    // deletion
-          dp[i][j - 1],    // insertion
-          dp[i - 1][j - 1] // substitution
-        );
-      }
-    }
-  }
-  
-  return dp[m][n];
+  return distance;
 }
