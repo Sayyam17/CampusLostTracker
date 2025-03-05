@@ -1,34 +1,63 @@
 
-import rateLimit from 'express-rate-limit';
-import { Express } from 'express';
+import { Request, Response, NextFunction } from 'express';
 
-export function setupRateLimits(app: Express) {
-  // General API rate limiter
-  const apiLimiter = rateLimit({
-    windowMs: 15 * 60 * 1000, // 15 minutes
-    max: 100, // limit each IP to 100 requests per windowMs
-    standardHeaders: true,
-    legacyHeaders: false,
-    message: {
-      message: 'Too many requests, please try again later.'
+// Simple in-memory rate limiter
+const requests: Record<string, { count: number, resetTime: number }> = {};
+
+// Configure rate limits
+const MAX_REQUESTS = 60; // Maximum requests allowed in time window
+const TIME_WINDOW = 60 * 1000; // Time window in milliseconds (1 minute)
+
+export const rateLimiter = (req: Request, res: Response, next: NextFunction) => {
+  // Get client IP address
+  const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
+  
+  const now = Date.now();
+  
+  // Initialize or get existing request counter for this IP
+  if (!requests[clientIp]) {
+    requests[clientIp] = {
+      count: 0,
+      resetTime: now + TIME_WINDOW
+    };
+  }
+  
+  // Reset counter if time window has passed
+  if (now > requests[clientIp].resetTime) {
+    requests[clientIp] = {
+      count: 0,
+      resetTime: now + TIME_WINDOW
+    };
+  }
+  
+  // Increment request count
+  requests[clientIp].count++;
+  
+  // Calculate remaining requests
+  const remainingRequests = Math.max(0, MAX_REQUESTS - requests[clientIp].count);
+  
+  // Set rate limit headers
+  res.setHeader('X-RateLimit-Limit', MAX_REQUESTS.toString());
+  res.setHeader('X-RateLimit-Remaining', remainingRequests.toString());
+  res.setHeader('X-RateLimit-Reset', Math.ceil(requests[clientIp].resetTime / 1000).toString());
+  
+  // If rate limit exceeded, return error
+  if (requests[clientIp].count > MAX_REQUESTS) {
+    return res.status(429).json({
+      message: 'Too many requests, please try again later.',
+      retryAfter: Math.ceil((requests[clientIp].resetTime - now) / 1000)
+    });
+  }
+  
+  next();
+};
+
+// Cleanup mechanism to prevent memory leaks
+setInterval(() => {
+  const now = Date.now();
+  for (const ip in requests) {
+    if (now > requests[ip].resetTime + TIME_WINDOW) {
+      delete requests[ip];
     }
-  });
-  
-  // Apply to all API routes
-  app.use('/api/', apiLimiter);
-  
-  // More strict rate limiter for authentication endpoints
-  const authLimiter = rateLimit({
-    windowMs: 60 * 60 * 1000, // 1 hour
-    max: 10, // limit each IP to 10 requests per windowMs
-    standardHeaders: true,
-    legacyHeaders: false,
-    message: {
-      message: 'Too many login attempts, please try again later.'
-    }
-  });
-  
-  // Apply to auth routes
-  app.use('/api/login', authLimiter);
-  app.use('/api/register', authLimiter);
-}
+  }
+}, 5 * 60 * 1000); // Clean up every 5 minutes
