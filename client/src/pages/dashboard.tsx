@@ -4,7 +4,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Plus, Bell, MessageSquare } from "lucide-react";
+import { Plus, Bell, MessageSquare, Info } from "lucide-react";
 import { Link } from "wouter";
 import ItemCard from "@/components/item-card";
 import { motion } from "framer-motion";
@@ -56,7 +56,10 @@ export default function Dashboard() {
       </div>
 
       {/* Quick Actions */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="flex justify-center mb-4">
+        <h2 className="text-2xl font-semibold">Quick Actions</h2>
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-5xl mx-auto">
         <Link href="/report/lost">
           <Card className="hover:bg-muted/50 transition-colors cursor-pointer">
             <CardContent className="p-6 flex items-center gap-4">
@@ -87,23 +90,40 @@ export default function Dashboard() {
             </CardContent>
           </Card>
         </Link>
+        <Link href="/about">
+          <Card className="hover:bg-muted/50 transition-colors cursor-pointer">
+            <CardContent className="p-6 flex items-center gap-4">
+              <div className="p-3 bg-blue-500/10 rounded-lg">
+                <Info className="h-6 w-6 text-blue-500" />
+              </div>
+              <div>
+                <h3 className="font-semibold">About Us</h3>
+                <p className="text-sm text-muted-foreground">
+                  Learn more about our mission
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+        </Link>
       </div>
 
       {/* Items List */}
-      <Card>
-        <CardHeader>
-          <CardTitle>Your Items</CardTitle>
-        </CardHeader>
-        <CardContent>
+      <div className="flex justify-center mb-4">
+        <h2 className="text-2xl font-semibold">Your Items</h2>
+      </div>
+      <Card className="max-w-5xl mx-auto">
+        <CardContent className="pt-6">
           <Tabs defaultValue="lost" className="space-y-4">
-            <TabsList>
-              <TabsTrigger value="lost">
-                Lost Items ({lostItems.length})
-              </TabsTrigger>
-              <TabsTrigger value="found">
-                Found Items ({foundItems.length})
-              </TabsTrigger>
-            </TabsList>
+            <div className="flex justify-center">
+              <TabsList>
+                <TabsTrigger value="lost">
+                  Lost Items ({lostItems.length})
+                </TabsTrigger>
+                <TabsTrigger value="found">
+                  Found Items ({foundItems.length})
+                </TabsTrigger>
+              </TabsList>
+            </div>
             <TabsContent value="lost">
               {isLoadingItems ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
