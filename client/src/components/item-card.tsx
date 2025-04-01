@@ -4,13 +4,52 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { format } from "date-fns";
-import { MapPin, MessageCircle, Calendar, ArrowRight } from "lucide-react";
+import { 
+  MapPin, 
+  MessageCircle, 
+  Calendar, 
+  ArrowRight, 
+  Tag, 
+  SmartphoneIcon,
+  Laptop,
+  FileText,
+  Key,
+  Shirt,
+  Watch,
+  HelpCircle
+} from "lucide-react";
 
 interface ItemCardProps {
   item: Item;
 }
 
 export default function ItemCard({ item }: ItemCardProps) {
+  // Get the appropriate icon based on category
+  const getCategoryIcon = () => {
+    if (!item.category) return <HelpCircle className="h-4 w-4 mr-2 shrink-0" />;
+    
+    switch(item.category) {
+      case 'electronics':
+        return <Laptop className="h-4 w-4 mr-2 shrink-0" />;
+      case 'clothing':
+        return <Shirt className="h-4 w-4 mr-2 shrink-0" />;
+      case 'jewelry':
+        return <Watch className="h-4 w-4 mr-2 shrink-0" />;
+      case 'documents':
+        return <FileText className="h-4 w-4 mr-2 shrink-0" />;
+      case 'keys':
+        return <Key className="h-4 w-4 mr-2 shrink-0" />;
+      default:
+        return <Tag className="h-4 w-4 mr-2 shrink-0" />;
+    }
+  };
+  
+  // Format category name for display
+  const formatCategory = (category: string | null) => {
+    if (!category) return 'Other';
+    return category.charAt(0).toUpperCase() + category.slice(1);
+  };
+  
   return (
     <Card className="overflow-hidden hover:shadow-lg transition-shadow">
       {item.imageUrl && (
@@ -25,12 +64,21 @@ export default function ItemCard({ item }: ItemCardProps) {
       <CardContent className="p-6">
         <div className="flex items-start justify-between mb-4">
           <h3 className="text-xl font-semibold line-clamp-2">{item.title}</h3>
-          <Badge 
-            variant={item.type === "lost" ? "destructive" : "default"}
-            className="ml-2 shrink-0"
-          >
-            {item.type === "lost" ? "Lost" : "Found"}
-          </Badge>
+          <div className="flex flex-col gap-2 items-end">
+            <Badge 
+              variant={item.type === "lost" ? "destructive" : "default"}
+              className="ml-2 shrink-0"
+            >
+              {item.type === "lost" ? "Lost" : "Found"}
+            </Badge>
+            
+            <Badge 
+              variant="outline"
+              className="shrink-0"
+            >
+              {formatCategory(item.category)}
+            </Badge>
+          </div>
         </div>
         <p className="text-muted-foreground mb-4 line-clamp-2">
           {item.description}
@@ -40,10 +88,26 @@ export default function ItemCard({ item }: ItemCardProps) {
             <MapPin className="h-4 w-4 mr-2 shrink-0" />
             <span className="line-clamp-1">{item.location}</span>
           </div>
+          
+          {item.category && (
+            <div className="flex items-center text-muted-foreground">
+              {getCategoryIcon()}
+              <span className="line-clamp-1">{formatCategory(item.category)}</span>
+            </div>
+          )}
+          
+          {item.lostFoundDate && (
+            <div className="flex items-center text-muted-foreground">
+              <Calendar className="h-4 w-4 mr-2 shrink-0" />
+              <span>{format(new Date(item.lostFoundDate), "PPp")}</span>
+            </div>
+          )}
+          
           <div className="flex items-center text-muted-foreground">
             <Calendar className="h-4 w-4 mr-2 shrink-0" />
-            <span>{format(new Date(item.reportedAt), "PPp")}</span>
+            <span>Reported on {format(new Date(item.reportedAt), "PPp")}</span>
           </div>
+          
           <Badge 
             variant={item.status === "open" ? "outline" : "secondary"}
             className="mt-2"

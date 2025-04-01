@@ -15,10 +15,10 @@ export default function ReportPage() {
 
   const mutation = useMutation({
     mutationFn: async (data: InsertItem) => {
+      console.log("Submitting data:", { ...data, type, reportedBy: user?.username });
       const res = await apiRequest("POST", "/api/items", {
         ...data,
-        type,
-        reportedBy: user!.username,
+        reportedBy: user?.username,
       });
       return res.json();
     },

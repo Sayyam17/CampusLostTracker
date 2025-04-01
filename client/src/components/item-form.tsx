@@ -71,10 +71,15 @@ export default function ItemForm({ onSubmit, isSubmitting, type = 'lost' }: Item
       category: "other",
       contactPhone: "",
       type,
-      reportedBy: "", // In a real app, this would come from auth
+      reportedBy: "user", // Will be overridden by actual username in report.tsx
     },
     mode: "onChange"
   });
+  
+  // Set the type whenever it changes
+  useEffect(() => {
+    form.setValue("type", type);
+  }, [type, form]);
 
   // Calculate form completion progress
   useEffect(() => {
