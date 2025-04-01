@@ -23,6 +23,8 @@ export const items = pgTable("items", {
   type: text("type").notNull(), // 'lost' or 'found'
   status: text("status").notNull().default('open'), // 'open', 'closed'
   location: text("location").notNull(),
+  contactPhone: text("contact_phone"),
+  lostFoundDate: timestamp("lost_found_date"),
   imageUrl: text("image_url"),
   reportedBy: text("reported_by").notNull(),
   reportedAt: timestamp("reported_at").notNull().defaultNow(),
@@ -53,7 +55,9 @@ export const insertItemSchema = createInsertSchema(items)
   .omit({ id: true, status: true, reportedAt: true })
   .extend({
     type: z.enum(['lost', 'found']),
-    imageUrl: z.string().optional()
+    imageUrl: z.string().optional(),
+    contactPhone: z.string().optional(),
+    lostFoundDate: z.date().optional()
   });
 
 export const insertMessageSchema = createInsertSchema(messages)

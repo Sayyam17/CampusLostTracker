@@ -101,6 +101,8 @@ export class MemStorage implements IStorage {
       id,
       status: 'open',
       imageUrl: insertItem.imageUrl || null,
+      contactPhone: insertItem.contactPhone || null,
+      lostFoundDate: insertItem.lostFoundDate || null,
       reportedAt: new Date()
     };
     this.items.set(id, item);
