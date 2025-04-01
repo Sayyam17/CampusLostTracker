@@ -52,11 +52,8 @@ export default function AuthPage() {
       username: "",
       password: "",
       email: "",
-      fullName: "",
       phone: "",
-      studentId: "",
-      department: "",
-      bio: "",
+      
     },
   });
 
@@ -211,48 +208,7 @@ export default function AuthPage() {
                             </FormItem>
                           )}
                         />
-                        <FormField
-                          control={registerForm.control}
-                          name="studentId"
-                          render={({ field }) => (
-                            <FormItem>
-                              <FormLabel>Student ID</FormLabel>
-                              <FormControl>
-                                <Input {...field} />
-                              </FormControl>
-                              <FormMessage />
-                            </FormItem>
-                          )}
-                        />
-                      </div>
-                      
-                      <FormField
-                        control={registerForm.control}
-                        name="department"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel>Department</FormLabel>
-                            <FormControl>
-                              <Input {...field} />
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-                      
-                      <FormField
-                        control={registerForm.control}
-                        name="bio"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel>Bio</FormLabel>
-                            <FormControl>
-                              <Input {...field} placeholder="Tell us about yourself" />
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
+                       
                       <Button
                         type="submit"
                         className="w-full"
