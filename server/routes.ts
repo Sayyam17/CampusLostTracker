@@ -77,15 +77,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
       return res.status(401).json({ message: 'Please login to report items' });
     }
 
-    // Add username for reporting
-    const data = {
+    // Handle date formatting for lostFoundDate
+    const processedData = {
       ...req.body,
-      reportedBy: req.user?.username || 'anonymous'
+      reportedBy: req.user?.username || 'anonymous',
+      // If lostFoundDate is a string, convert it to a Date object
+      ...(req.body.lostFoundDate && { 
+        lostFoundDate: req.body.lostFoundDate instanceof Date 
+          ? req.body.lostFoundDate 
+          : new Date(req.body.lostFoundDate) 
+      })
     };
     
-    console.log("Received item data:", data);
+    console.log("Received item data:", processedData);
     
-    const result = insertItemSchema.safeParse(data);
+    const result = insertItemSchema.safeParse(processedData);
     if (!result.success) {
       console.log("Validation errors:", result.error.errors);
       return res.status(400).json({ 
@@ -93,6 +99,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         errors: result.error.errors 
       });
     }
+    
+    // Ensure the date is properly parsed by this point
+    console.log("Parsed data:", result.data);
     
     const item = await storage.createItem(result.data);
     res.status(201).json(item);

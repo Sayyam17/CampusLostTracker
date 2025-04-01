@@ -60,12 +60,7 @@ export default function Home() {
         {isLoading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[...Array(6)].map((_, i) => (
-              <AnimatedContainer
-                key={i}
-                animation="fadeIn"
-                delay={i * 0.1}
-                className="h-[400px] rounded-lg bg-muted animate-pulse"
-              />
+              <div key={i} className="h-[400px] rounded-lg bg-muted animate-pulse" />
             ))}
           </div>
         ) : items.length === 0 ? (

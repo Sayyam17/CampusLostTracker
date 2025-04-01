@@ -15,11 +15,21 @@ export default function ReportPage() {
 
   const mutation = useMutation({
     mutationFn: async (data: InsertItem) => {
-      console.log("Submitting data:", { ...data, type, reportedBy: user?.username });
-      const res = await apiRequest("POST", "/api/items", {
+      // Ensure lostFoundDate is properly handled as a Date object
+      const formattedData = {
         ...data,
+        type,
         reportedBy: user?.username,
-      });
+        // If lostFoundDate exists, make sure it's a Date object
+        ...(data.lostFoundDate && { 
+          lostFoundDate: data.lostFoundDate instanceof Date 
+            ? data.lostFoundDate 
+            : new Date(data.lostFoundDate) 
+        })
+      };
+      
+      console.log("Submitting data:", formattedData);
+      const res = await apiRequest("POST", "/api/items", formattedData);
       return res.json();
     },
     onSuccess: () => {
