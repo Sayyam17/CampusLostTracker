@@ -18,6 +18,7 @@ export default function NavBar() {
   const navItems = [
     { href: "/", label: "Home" },
     { href: "/report/lost", label: "Report Lost" },
+    { href: "/about", label: "About Us" },
     { href: "/report/found", label: "Report Found" },
   ];
 
