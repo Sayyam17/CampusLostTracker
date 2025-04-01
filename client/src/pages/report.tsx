@@ -48,10 +48,11 @@ export default function ReportPage() {
       <h1 className="text-4xl font-bold mb-8">
         Report {type === "lost" ? "a Lost" : "a Found"} Item
       </h1>
-      <div className="bg-card rounded-lg p-6">
+      <div className="bg-card rounded-lg p-6 shadow-sm">
         <ItemForm
           onSubmit={(data) => mutation.mutate(data)}
           isSubmitting={mutation.isPending}
+          type={type as 'lost' | 'found'}
         />
       </div>
     </div>

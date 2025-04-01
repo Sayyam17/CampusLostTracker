@@ -21,6 +21,7 @@ export const items = pgTable("items", {
   title: text("title").notNull(),
   description: text("description").notNull(),
   type: text("type").notNull(), // 'lost' or 'found'
+  category: text("category"),
   status: text("status").notNull().default('open'), // 'open', 'closed'
   location: text("location").notNull(),
   contactPhone: text("contact_phone"),
@@ -55,6 +56,7 @@ export const insertItemSchema = createInsertSchema(items)
   .omit({ id: true, status: true, reportedAt: true })
   .extend({
     type: z.enum(['lost', 'found']),
+    category: z.enum(['electronics', 'clothing', 'jewelry', 'documents', 'keys', 'other']).optional(),
     imageUrl: z.string().optional(),
     contactPhone: z.string().optional(),
     lostFoundDate: z.date().optional()

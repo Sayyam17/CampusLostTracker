@@ -100,6 +100,7 @@ export class MemStorage implements IStorage {
       ...insertItem,
       id,
       status: 'open',
+      category: insertItem.category || null,
       imageUrl: insertItem.imageUrl || null,
       contactPhone: insertItem.contactPhone || null,
       lostFoundDate: insertItem.lostFoundDate || null,
