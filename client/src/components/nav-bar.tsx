@@ -9,7 +9,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Plus, LogOut, User, LayoutDashboard, Settings, HelpCircle } from "lucide-react";
+import { Plus, LogOut, User, LayoutDashboard, Settings, HelpCircle, Key, Mail, Phone, School, FileText, UserPlus } from "lucide-react";
 
 export default function NavBar() {
   const [location] = useLocation();
@@ -68,17 +68,17 @@ export default function NavBar() {
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end" className="w-56">
-                    <Link href="/dashboard">
-                      <DropdownMenuItem className="cursor-pointer">
+                    <Link href="/dashboard" className="w-full">
+                      <div className="cursor-pointer flex items-center px-2 py-1.5 text-sm hover:bg-accent hover:text-accent-foreground">
                         <LayoutDashboard className="mr-2 h-4 w-4" />
                         Dashboard
-                      </DropdownMenuItem>
+                      </div>
                     </Link>
-                    <Link href="/profile">
-                      <DropdownMenuItem className="cursor-pointer">
+                    <Link href="/profile" className="w-full">
+                      <div className="cursor-pointer flex items-center px-2 py-1.5 text-sm hover:bg-accent hover:text-accent-foreground">
                         <User className="mr-2 h-4 w-4" />
                         Profile
-                      </DropdownMenuItem>
+                      </div>
                     </Link>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem
@@ -91,9 +91,12 @@ export default function NavBar() {
                   </DropdownMenuContent>
                 </DropdownMenu>
               ) : (
-                <Link href="/auth">
-                  <Button variant="outline">Login</Button>
-                </Link>
+                <Button 
+                  variant="outline" 
+                  onClick={() => window.location.href = "/auth"}
+                >
+                  Login
+                </Button>
               )}
             </div>
           </div>

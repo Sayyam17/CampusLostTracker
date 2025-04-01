@@ -21,7 +21,7 @@ export interface IStorage {
   uploadImage(file: Express.Multer.File): Promise<string>;
 
   // Messages
-  getMessages(itemId: number): Promise<Message[]>;
+  getMessages(itemId?: number): Promise<Message[]>;
   createMessage(message: InsertMessage): Promise<Message>;
 
   // Session
@@ -72,6 +72,13 @@ export class MemStorage implements IStorage {
     const user: User = {
       ...insertUser,
       id,
+      email: insertUser.email || null,
+      fullName: insertUser.fullName || null,
+      phone: insertUser.phone || null,
+      studentId: insertUser.studentId || null,
+      department: insertUser.department || null,
+      bio: insertUser.bio || null,
+      avatarUrl: insertUser.avatarUrl || null,
       createdAt: new Date()
     };
     this.users.set(id, user);
@@ -93,6 +100,7 @@ export class MemStorage implements IStorage {
       ...insertItem,
       id,
       status: 'open',
+      imageUrl: insertItem.imageUrl || null,
       reportedAt: new Date()
     };
     this.items.set(id, item);
@@ -117,10 +125,16 @@ export class MemStorage implements IStorage {
     );
   }
 
-  async getMessages(itemId: number): Promise<Message[]> {
-    return Array.from(this.messages.values())
-      .filter(msg => msg.itemId === itemId)
-      .sort((a, b) => a.sentAt.getTime() - b.sentAt.getTime());
+  async getMessages(itemId?: number): Promise<Message[]> {
+    const allMessages = Array.from(this.messages.values());
+    
+    if (itemId !== undefined) {
+      return allMessages
+        .filter(msg => msg.itemId === itemId)
+        .sort((a, b) => a.sentAt.getTime() - b.sentAt.getTime());
+    }
+    
+    return allMessages.sort((a, b) => a.sentAt.getTime() - b.sentAt.getTime());
   }
 
   async createMessage(insertMessage: InsertMessage): Promise<Message> {
