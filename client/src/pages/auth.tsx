@@ -208,7 +208,7 @@ export default function AuthPage() {
                             </FormItem>
                           )}
                         />
-                       
+                      </div>
                       <Button
                         type="submit"
                         className="w-full"
