@@ -76,11 +76,6 @@ export default function ItemForm({ onSubmit, isSubmitting }: ItemFormProps) {
       const res = await fetch("/api/upload", {
         method: "POST",
         body: formData,
-        // Prevent the browser from caching the request
-        headers: {
-          'Cache-Control': 'no-cache',
-          'Pragma': 'no-cache'
-        },
       });
 
       if (!res.ok) {
@@ -95,11 +90,10 @@ export default function ItemForm({ onSubmit, isSubmitting }: ItemFormProps) {
         description: "Image uploaded successfully",
       });
     } catch (error) {
-      console.error("Upload error:", error);
       toast({
         variant: "destructive",
         title: "Error",
-        description: "Failed to upload image. Please try again.",
+        description: "Failed to upload image",
       });
     } finally {
       setIsUploading(false);
