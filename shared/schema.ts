@@ -6,6 +6,13 @@ export const users = pgTable("users", {
   id: serial("id").primaryKey(),
   username: text("username").notNull(),
   password: text("password").notNull(),
+  email: text("email"),
+  fullName: text("full_name"),
+  phone: text("phone"),
+  studentId: text("student_id"),
+  department: text("department"),
+  bio: text("bio"),
+  avatarUrl: text("avatar_url"),
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
 
@@ -31,7 +38,16 @@ export const messages = pgTable("messages", {
 });
 
 export const insertUserSchema = createInsertSchema(users)
-  .omit({ id: true, createdAt: true });
+  .omit({ id: true, createdAt: true })
+  .extend({
+    email: z.string().email().optional(),
+    fullName: z.string().optional(),
+    phone: z.string().optional(),
+    studentId: z.string().optional(),
+    department: z.string().optional(),
+    bio: z.string().optional(),
+    avatarUrl: z.string().optional(),
+  });
 
 export const insertItemSchema = createInsertSchema(items)
   .omit({ id: true, status: true, reportedAt: true })

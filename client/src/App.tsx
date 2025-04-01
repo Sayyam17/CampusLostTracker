@@ -12,6 +12,7 @@ import Dashboard from "@/pages/dashboard";
 import Item from "@/pages/item";
 import Chat from "@/pages/chat";
 import AboutPage from "@/pages/about";
+import ProfilePage from "@/pages/profile";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -24,6 +25,7 @@ function Router() {
           <Route path="/auth" component={AuthPage} />
           <Route path="/about" component={AboutPage} />
           <ProtectedRoute path="/dashboard" component={Dashboard} />
+          <ProtectedRoute path="/profile" component={ProfilePage} />
           <ProtectedRoute path="/report/:type" component={ReportPage} />
           <ProtectedRoute path="/items/:id" component={Item} />
           <ProtectedRoute path="/chat/:itemId" component={Chat} />

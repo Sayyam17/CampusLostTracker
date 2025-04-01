@@ -66,16 +66,10 @@ export default function NavBar() {
                       Dashboard
                     </DropdownMenuItem>
                   </Link>
-                  <Link href="/settings">
+                  <Link href="/profile">
                     <DropdownMenuItem className="cursor-pointer">
-                      <Settings className="mr-2 h-4 w-4" />
-                      Settings
-                    </DropdownMenuItem>
-                  </Link>
-                  <Link href="/help">
-                    <DropdownMenuItem className="cursor-pointer">
-                      <HelpCircle className="mr-2 h-4 w-4" />
-                      Help & Support
+                      <User className="mr-2 h-4 w-4" />
+                      Profile
                     </DropdownMenuItem>
                   </Link>
                   <DropdownMenuSeparator />
