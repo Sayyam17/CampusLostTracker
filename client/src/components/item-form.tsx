@@ -188,6 +188,7 @@ export default function ItemForm({ onSubmit, isSubmitting }: ItemFormProps) {
                 <PopoverTrigger asChild>
                   <FormControl>
                     <Button
+                      type="button"
                       variant={"outline"}
                       className={cn(
                         "w-full pl-3 text-left font-normal",
@@ -206,8 +207,12 @@ export default function ItemForm({ onSubmit, isSubmitting }: ItemFormProps) {
                 <PopoverContent className="w-auto p-0" align="start">
                   <Calendar
                     mode="single"
-                    selected={field.value}
-                    onSelect={field.onChange}
+                    selected={field.value || undefined}
+                    onSelect={(date) => {
+                      if (date) {
+                        field.onChange(date);
+                      }
+                    }}
                     disabled={(date) =>
                       date > new Date() || date < new Date("1900-01-01")
                     }
