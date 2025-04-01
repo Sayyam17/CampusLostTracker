@@ -387,7 +387,7 @@ export default function AuthPage() {
           <Card className="h-full bg-gradient-to-br from-primary/10 to-background border-0 shadow-lg">
             <CardContent className="flex flex-col justify-center h-full p-8">
               <div className="mb-8">
-                
+                <h2 className="text-3xl font-bold mb-3">CampusReunite</h2>
                 <p className="text-muted-foreground">
                   The #1 platform for reuniting students with their lost belongings
                 </p>
