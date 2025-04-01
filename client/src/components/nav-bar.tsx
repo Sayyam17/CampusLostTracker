@@ -26,26 +26,24 @@ export default function NavBar() {
       <div className="container mx-auto px-4">
         <div className="flex h-16 items-center justify-between">
           <div className="flex items-center space-x-8">
-            <div className="text-2xl font-bold">
-              <Link href="/about">
-                <span className="bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent cursor-pointer">
-                  CampusReunite
-                </span>
-              </Link>
-            </div>
+            <Link href="/about">
+              <a className="text-2xl font-bold bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
+                CampusReunite
+              </a>
+            </Link>
             <div className="hidden md:flex space-x-4">
               {navItems.map(({ href, label }) => (
                 <Link key={href} href={href}>
-                  <span
+                  <a
                     className={cn(
-                      "px-3 py-2 rounded-md text-sm font-medium cursor-pointer inline-block",
+                      "px-3 py-2 rounded-md text-sm font-medium",
                       location === href
                         ? "bg-primary text-primary-foreground"
                         : "text-foreground hover:bg-accent"
                     )}
                   >
                     {label}
-                  </span>
+                  </a>
                 </Link>
               ))}
             </div>

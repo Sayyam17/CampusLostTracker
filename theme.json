@@ -1,6 +1,6 @@
 {
-  "variant": "vibrant",
-  "primary": "#3D8D7A",
+  "variant": "professional",
+  "primary": "oklch(70% 0.1 320)",
   "appearance": "light",
   "radius": 0.5
 }
