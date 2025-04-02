@@ -7,6 +7,7 @@ import { format } from "date-fns";
 import AnimatedContainer from "@/components/ui/animated-container";
 import { useAuth } from "@/hooks/use-auth";
 import DeleteItemDialog from "./delete-item-dialog";
+import ItemDetailsDialog from "./item-details-dialog";
 import { 
   MapPin, 
   MessageCircle, 
@@ -116,17 +117,20 @@ export default function ItemCard({ item }: ItemCardProps) {
               </div>
             )}
             
-            <div className="flex items-center text-muted-foreground">
-              <Calendar className="h-4 w-4 mr-2 shrink-0" />
-              <span>Reported on {format(new Date(item.reportedAt), "PPp")}</span>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center text-muted-foreground">
+                <Badge 
+                  variant={item.status === "open" ? "outline" : "secondary"}
+                  className="mr-2"
+                >
+                  {item.status}
+                </Badge>
+              </div>
+              
+              <div>
+                <ItemDetailsDialog item={item} />
+              </div>
             </div>
-            
-            <Badge 
-              variant={item.status === "open" ? "outline" : "secondary"}
-              className="mt-2"
-            >
-              {item.status}
-            </Badge>
           </AnimatedContainer>
         </CardContent>
         <CardFooter className="px-6 py-4 bg-muted/50 flex justify-between gap-4">
