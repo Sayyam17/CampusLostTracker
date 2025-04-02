@@ -17,7 +17,8 @@ import {
   Calendar, 
   User, 
   Tag,
-  MessageCircle
+  MessageCircle,
+  ArrowLeft
 } from 'lucide-react';
 import { format } from 'date-fns';
 import { Item } from '@shared/schema';
@@ -45,6 +46,19 @@ export default function ItemDetailsDialog({ item }: ItemDetailsDialogProps) {
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto">
+        <div className="mb-4">
+          <Link href="/">
+            <Button 
+              variant="ghost" 
+              size="sm" 
+              className="gap-1 -ml-2 text-muted-foreground"
+              onClick={() => setOpen(false)}
+            >
+              <ArrowLeft className="h-4 w-4" />
+              Back to home
+            </Button>
+          </Link>
+        </div>
         <DialogHeader>
           <DialogTitle className="flex justify-between items-center gap-4">
             <span className="truncate">{item.title}</span>
