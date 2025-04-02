@@ -39,9 +39,9 @@ export default function ItemDetailsDialog({ item }: ItemDetailsDialogProps) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline" size="sm" className="gap-2">
-          <Info className="h-4 w-4" />
-          Show Details
+        <Button variant="outline" className="w-full justify-between">
+          View Details
+          <Info className="h-4 w-4 ml-2" />
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto">

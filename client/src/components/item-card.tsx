@@ -71,76 +71,44 @@ export default function ItemCard({ item }: ItemCardProps) {
         )}
         <CardContent className="p-6">
           <AnimatedContainer animation="slideIn" delay={0.1}>
-            <div className="flex items-start justify-between mb-4">
-              <h3 className="text-xl font-semibold line-clamp-2">{item.title}</h3>
-              <div className="flex flex-col gap-2 items-end">
-                <Badge 
-                  variant={item.type === "lost" ? "destructive" : "default"}
-                  className="ml-2 shrink-0"
-                >
-                  {item.type === "lost" ? "Lost" : "Found"}
-                </Badge>
-                
-                <Badge 
-                  variant="outline"
-                  className="shrink-0"
-                >
-                  {formatCategory(item.category)}
-                </Badge>
-              </div>
+            <div className="flex items-start justify-between mb-3">
+              <h3 className="text-xl font-semibold line-clamp-1">{item.title}</h3>
+              <Badge 
+                variant={item.type === "lost" ? "destructive" : "default"}
+                className="ml-2 shrink-0"
+              >
+                {item.type === "lost" ? "Lost" : "Found"}
+              </Badge>
             </div>
           </AnimatedContainer>
           
-          <AnimatedContainer animation="fadeIn" delay={0.2}>
-            <p className="text-muted-foreground mb-4 line-clamp-2">
-              {item.description}
-            </p>
-          </AnimatedContainer>
-          
-          <AnimatedContainer animation="fadeIn" delay={0.3} className="space-y-2 text-sm">
-            <div className="flex items-center text-muted-foreground">
+          <AnimatedContainer animation="fadeIn" delay={0.2} className="space-y-2">
+            <div className="flex items-center text-muted-foreground text-sm">
               <MapPin className="h-4 w-4 mr-2 shrink-0" />
               <span className="line-clamp-1">{item.location}</span>
             </div>
             
-            {item.category && (
-              <div className="flex items-center text-muted-foreground">
-                {getCategoryIcon()}
-                <span className="line-clamp-1">{formatCategory(item.category)}</span>
-              </div>
-            )}
-            
-            {item.lostFoundDate && (
-              <div className="flex items-center text-muted-foreground">
-                <Calendar className="h-4 w-4 mr-2 shrink-0" />
-                <span>{format(new Date(item.lostFoundDate), "PPp")}</span>
-              </div>
-            )}
-            
-            <div className="flex items-center justify-between">
-              <div className="flex items-center text-muted-foreground">
-                <Badge 
-                  variant={item.status === "open" ? "outline" : "secondary"}
-                  className="mr-2"
-                >
-                  {item.status}
-                </Badge>
-              </div>
+            <div className="flex justify-between items-center">
+              <Badge 
+                variant="outline"
+                className="shrink-0"
+              >
+                {formatCategory(item.category)}
+              </Badge>
               
-              <div>
-                <ItemDetailsDialog item={item} />
-              </div>
+              <Badge 
+                variant={item.status === "open" ? "outline" : "secondary"}
+              >
+                {item.status}
+              </Badge>
             </div>
           </AnimatedContainer>
         </CardContent>
         <CardFooter className="px-6 py-4 bg-muted/50 flex justify-between gap-4">
           <AnimatedContainer animation="fadeIn" delay={0.4} className="flex-1">
-            <Link href={`/items/${item.id}`} className="w-full">
-              <Button variant="outline" className="w-full justify-between">
-                View Details
-                <ArrowRight className="h-4 w-4 ml-2" />
-              </Button>
-            </Link>
+            <div className="w-full">
+              <ItemDetailsDialog item={item} />
+            </div>
           </AnimatedContainer>
           
           <div className="flex gap-2">
