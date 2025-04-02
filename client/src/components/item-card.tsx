@@ -82,26 +82,18 @@ export default function ItemCard({ item }: ItemCardProps) {
             </div>
           </AnimatedContainer>
           
-          <AnimatedContainer animation="fadeIn" delay={0.2} className="space-y-2">
-            <div className="flex items-center text-muted-foreground text-sm">
-              <MapPin className="h-4 w-4 mr-2 shrink-0" />
-              <span className="line-clamp-1">{item.location}</span>
-            </div>
+          <AnimatedContainer animation="fadeIn" delay={0.2} className="flex justify-between items-center mt-2">
+            <Badge 
+              variant={item.status === "open" ? "outline" : "secondary"}
+            >
+              {item.status}
+            </Badge>
             
-            <div className="flex justify-between items-center">
-              <Badge 
-                variant="outline"
-                className="shrink-0"
-              >
-                {formatCategory(item.category)}
-              </Badge>
-              
-              <Badge 
-                variant={item.status === "open" ? "outline" : "secondary"}
-              >
-                {item.status}
-              </Badge>
-            </div>
+            {item.lostFoundDate && (
+              <span className="text-xs text-muted-foreground">
+                {format(new Date(item.lostFoundDate), "MMM d, yyyy")}
+              </span>
+            )}
           </AnimatedContainer>
         </CardContent>
         <CardFooter className="px-6 py-4 bg-muted/50 flex justify-between gap-4">
