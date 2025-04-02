@@ -17,6 +17,7 @@ export interface IStorage {
   getItem(id: number): Promise<Item | undefined>;
   createItem(item: InsertItem): Promise<Item>;
   updateItemStatus(id: number, status: string): Promise<Item | undefined>;
+  deleteItem(id: number): Promise<boolean>;
   searchItems(query: string): Promise<Item[]>;
   uploadImage(file: Express.Multer.File): Promise<string>;
 
@@ -117,6 +118,13 @@ export class MemStorage implements IStorage {
     const updatedItem = { ...item, status };
     this.items.set(id, updatedItem);
     return updatedItem;
+  }
+
+  async deleteItem(id: number): Promise<boolean> {
+    const item = this.items.get(id);
+    if (!item) return false;
+    
+    return this.items.delete(id);
   }
 
   async searchItems(query: string): Promise<Item[]> {

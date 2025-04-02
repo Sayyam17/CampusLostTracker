@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { format } from "date-fns";
 import AnimatedContainer from "@/components/ui/animated-container";
+import { useAuth } from "@/hooks/use-auth";
+import DeleteItemDialog from "./delete-item-dialog";
 import { 
   MapPin, 
   MessageCircle, 
@@ -25,6 +27,9 @@ interface ItemCardProps {
 }
 
 export default function ItemCard({ item }: ItemCardProps) {
+  const { user } = useAuth();
+  const isOwner = user?.username === item.reportedBy;
+  
   // Get the appropriate icon based on category
   const getCategoryIcon = () => {
     if (!item.category) return <HelpCircle className="h-4 w-4 mr-2 shrink-0" />;
@@ -133,14 +138,23 @@ export default function ItemCard({ item }: ItemCardProps) {
               </Button>
             </Link>
           </AnimatedContainer>
-          <AnimatedContainer animation="fadeIn" delay={0.5} className="flex-1">
-            <Link href={`/chat/${item.id}`} className="w-full">
-              <Button className="w-full justify-between">
-                Contact
-                <MessageCircle className="h-4 w-4 ml-2" />
-              </Button>
-            </Link>
-          </AnimatedContainer>
+          
+          <div className="flex gap-2">
+            {isOwner && (
+              <AnimatedContainer animation="fadeIn" delay={0.45}>
+                <DeleteItemDialog itemId={item.id} itemTitle={item.title} />
+              </AnimatedContainer>
+            )}
+            
+            <AnimatedContainer animation="fadeIn" delay={0.5} className="flex-1">
+              <Link href={`/chat/${item.id}`} className="w-full">
+                <Button className="w-full justify-between">
+                  Contact
+                  <MessageCircle className="h-4 w-4 ml-2" />
+                </Button>
+              </Link>
+            </AnimatedContainer>
+          </div>
         </CardFooter>
       </Card>
     </AnimatedContainer>

@@ -122,6 +122,32 @@ export async function registerRoutes(app: Express): Promise<Server> {
     res.json(item);
   });
 
+  app.delete('/api/items/:id', async (req, res) => {
+    if (!req.isAuthenticated()) {
+      return res.status(401).json({ message: 'Please login to delete items' });
+    }
+
+    // Get the item first to check ownership
+    const itemId = parseInt(req.params.id);
+    const item = await storage.getItem(itemId);
+    
+    if (!item) {
+      return res.status(404).json({ message: 'Item not found' });
+    }
+    
+    // Ensure the user is the owner of the item
+    if (item.reportedBy !== req.user!.username) {
+      return res.status(403).json({ message: 'You can only delete your own items' });
+    }
+    
+    const success = await storage.deleteItem(itemId);
+    if (success) {
+      res.status(200).json({ message: 'Item deleted successfully' });
+    } else {
+      res.status(500).json({ message: 'Failed to delete item' });
+    }
+  });
+
   app.get('/api/items/search', async (req, res) => {
     const { q } = req.query;
     if (typeof q !== 'string') {
