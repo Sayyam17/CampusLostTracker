@@ -192,6 +192,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
 
+  // Debug endpoints - Remove in production
+  app.get('/api/debug/users', async (req, res) => {
+    const users = await db.select().from(schema.users);
+    res.json(users);
+  });
+
+  app.get('/api/debug/items', async (req, res) => {
+    const items = await db.select().from(schema.items);
+    res.json(items);
+  });
+
+  app.get('/api/debug/messages', async (req, res) => {
+    const messages = await db.select().from(schema.messages);
+    res.json(messages);
+  });
+
   // Messages API
   app.get('/api/items/:id/messages', async (req, res) => {
     if (!req.isAuthenticated()) {
