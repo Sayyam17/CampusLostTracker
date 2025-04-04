@@ -26,9 +26,9 @@ export default function Dashboard() {
   const foundItems = userItems.filter(item => item.type === 'found');
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       {/* Welcome Section */}
-      <div className="flex justify-between items-center">
+      <div className="flex justify-between items-center bg-gradient-to-r from-primary/10 to-primary/5 rounded-2xl p-8">
         <div>
           <h1 className="text-4xl font-bold">Welcome, {user?.username}!</h1>
           <p className="text-muted-foreground mt-2">
@@ -56,10 +56,11 @@ export default function Dashboard() {
       </div>
 
       {/* Quick Actions */}
-      <div className="flex justify-center mb-4">
-        <h2 className="text-2xl font-semibold">Quick Actions</h2>
+      <div className="text-center space-y-2">
+        <h2 className="text-3xl font-bold">Quick Actions</h2>
+        <p className="text-muted-foreground">Manage your items with these quick actions</p>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-5xl mx-auto">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <Link href="/report/lost">
           <Card className="hover:bg-muted/50 transition-colors cursor-pointer">
             <CardContent className="p-6 flex items-center gap-4">

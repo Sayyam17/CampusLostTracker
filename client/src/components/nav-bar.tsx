@@ -38,7 +38,7 @@ export default function NavBar() {
               </Link>
             </AnimatedContainer>
           </div>
-          
+
           {/* Center section with navigation items */}
           <div className="w-2/4 flex justify-center">
             <div className="hidden md:flex items-center space-x-4">
@@ -63,7 +63,7 @@ export default function NavBar() {
               ))}
             </div>
           </div>
-          
+
           {/* Right section with user menu */}
           <div className="w-1/4 flex justify-end">
             <AnimatedContainer animation="scale" delay={0.3}>

@@ -76,8 +76,8 @@ export default function AuthPage() {
   });
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-muted/30">
-      <div className="w-full max-w-4xl grid md:grid-cols-2 gap-8 p-4">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary/5 via-background to-primary/10">
+      <div className="w-full max-w-5xl grid md:grid-cols-2 gap-12 p-6">
         <div className="space-y-6">
           <div>
             <h1 className="text-4xl font-bold">Welcome to CampusReunite!</h1>

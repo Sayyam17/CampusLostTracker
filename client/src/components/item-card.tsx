@@ -1,5 +1,5 @@
 import { type Item } from "@shared/schema";
-import { Card, CardContent, CardFooter } from "@/components/ui/card";
+import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
@@ -8,6 +8,7 @@ import AnimatedContainer from "@/components/ui/animated-container";
 import { useAuth } from "@/hooks/use-auth";
 import DeleteItemDialog from "./delete-item-dialog";
 import ItemDetailsDialog from "./item-details-dialog";
+import { cn } from "@/lib/utils";
 import { 
   MapPin, 
   MessageCircle, 
