@@ -5,13 +5,13 @@
 
 @layer base {
   :root {
-    --background: 48 43% 85%;
+    --background: 48 43% 91%;
     --foreground: 43 16% 26%;
 
-    --card: 48 43% 85%;
+    --card: 48 43% 91%;
     --card-foreground: 43 16% 26%;
 
-    --popover: 48 43% 85%;
+    --popover: 48 43% 91%;
     --popover-foreground: 43 16% 26%;
 
     --primary: 43 16% 26%;
