@@ -62,18 +62,7 @@ export function Logo({ className }: LogoProps) {
           className="text-primary"
         />
         
-        {/* Inner decorative ring */}
-        <circle
-          cx="20"
-          cy="20"
-          r="10"
-          className="text-primary"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1"
-          strokeDasharray="2 2"
-          className="text-primary"
-        />
+        
       </svg>
       <span className="ml-2 text-3xl font-bold bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
         CampusReunite
