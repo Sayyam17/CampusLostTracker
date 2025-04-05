@@ -1,4 +1,3 @@
-
 import { cn } from "@/lib/utils";
 
 interface LogoProps {
@@ -16,54 +15,43 @@ export function Logo({ className }: LogoProps) {
         xmlns="http://www.w3.org/2000/svg"
         className="animate-pulse"
       >
-        {/* University Building Base */}
-        <path
-          d="M8 30H32"
+        {/* Main circle */}
+        <circle
+          cx="20"
+          cy="20"
+          r="18"
+          className="text-primary"
           stroke="currentColor"
           strokeWidth="2"
-          className="text-primary"
-        />
-        
-        {/* Main Building Structure */}
-        <path
-          d="M10 30V20H30V30"
-          stroke="currentColor"
-          strokeWidth="2"
-          className="text-primary"
           fill="currentColor"
           fillOpacity="0.1"
         />
-        
-        {/* Roof/Dome */}
+
+        {/* College building silhouette */}
         <path
-          d="M8 20L20 12L32 20"
+          d="M13 28V20H27V28"
           stroke="currentColor"
           strokeWidth="2"
           className="text-primary"
         />
-        
-        {/* Pillars */}
+
+        {/* Roof */}
         <path
-          d="M14 20V30M20 20V30M26 20V30"
+          d="M12 20L20 14L28 20"
           stroke="currentColor"
           strokeWidth="2"
           className="text-primary"
         />
-        
-        {/* Windows */}
-        <rect x="15" y="22" width="2" height="2" fill="currentColor" className="text-primary"/>
-        <rect x="19" y="22" width="2" height="2" fill="currentColor" className="text-primary"/>
-        <rect x="23" y="22" width="2" height="2" fill="currentColor" className="text-primary"/>
-        
-        {/* People Reuniting */}
-        <circle cx="16" cy="16" r="1.5" fill="currentColor" className="text-primary"/>
-        <circle cx="24" cy="16" r="1.5" fill="currentColor" className="text-primary"/>
-        
-        {/* Connection Arc */}
+
+        {/* People connecting */}
+        <circle cx="16" cy="17" r="2" fill="currentColor" className="text-primary"/>
+        <circle cx="24" cy="17" r="2" fill="currentColor" className="text-primary"/>
+
+        {/* Connection arc */}
         <path
-          d="M16 16C16 16 20 14 24 16"
+          d="M16 17C16 17 20 15 24 17"
           stroke="currentColor"
-          strokeWidth="1.5"
+          strokeWidth="2"
           strokeLinecap="round"
           className="text-primary"
         />
