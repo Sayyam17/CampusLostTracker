@@ -16,9 +16,9 @@ export function Logo({ className }: LogoProps) {
         xmlns="http://www.w3.org/2000/svg"
         className="animate-pulse"
       >
-        {/* Graduation caps */}
+        {/* University Building */}
         <path
-          d="M10 18L20 12L30 18L20 24L10 18Z"
+          d="M8 15L20 8L32 15L20 22L8 15Z"
           className="text-primary"
           fill="currentColor"
           fillOpacity="0.1"
@@ -26,31 +26,36 @@ export function Logo({ className }: LogoProps) {
           strokeWidth="2"
         />
         <path
-          d="M20 24V28"
+          d="M12 15V30M28 15V30M20 22V30"
           stroke="currentColor"
           strokeWidth="2"
           className="text-primary"
         />
-        
-        {/* Connection circles representing reunion */}
-        <circle 
-          cx="15" 
-          cy="30" 
-          r="2.5" 
-          className="text-primary" 
-          fill="currentColor" 
-        />
-        <circle 
-          cx="25" 
-          cy="30" 
-          r="2.5" 
-          className="text-primary" 
-          fill="currentColor" 
-        />
-        
-        {/* Connecting arc showing reunion */}
+        {/* Pillars base */}
         <path
-          d="M15 30C15 30 20 26 25 30"
+          d="M10 30H30"
+          stroke="currentColor"
+          strokeWidth="2"
+          className="text-primary"
+        />
+        {/* People reuniting */}
+        <circle 
+          cx="16" 
+          cy="26" 
+          r="2" 
+          className="text-primary" 
+          fill="currentColor"
+        />
+        <circle 
+          cx="24" 
+          cy="26" 
+          r="2" 
+          className="text-primary" 
+          fill="currentColor"
+        />
+        {/* Connection heart */}
+        <path
+          d="M16 26C16 26 20 22 24 26"
           stroke="currentColor"
           strokeWidth="2"
           strokeLinecap="round"
