@@ -16,26 +16,42 @@ export function Logo({ className }: LogoProps) {
         xmlns="http://www.w3.org/2000/svg"
         className="animate-pulse"
       >
-        {/* University Building Base */}
+        {/* Main circle representing unity */}
+        <circle 
+          cx="20" 
+          cy="20" 
+          r="16" 
+          className="text-primary" 
+          stroke="currentColor" 
+          strokeWidth="2"
+          fill="none"
+        />
+        
+        {/* Connection arc */}
         <path
-          d="M4 30L20 15L36 30"
+          d="M12 24C12 24 20 16 28 24"
           stroke="currentColor"
           strokeWidth="2"
+          strokeLinecap="round"
           className="text-primary"
         />
-        <path
-          d="M8 30L8 35M32 30L32 35M16 30L16 35M24 30L24 35"
-          stroke="currentColor"
-          strokeWidth="2"
-          className="text-primary"
+        
+        {/* Person/community dot */}
+        <circle 
+          cx="20" 
+          cy="12" 
+          r="3" 
+          className="text-primary" 
+          fill="currentColor"
         />
-        {/* Connection Circles */}
-        <circle cx="14" cy="22" r="3" className="text-primary" fill="currentColor" opacity="0.8"/>
-        <circle cx="26" cy="22" r="3" className="text-primary" fill="currentColor" opacity="0.8"/>
-        {/* Connecting Arc */}
-        <path
-          d="M14 22C14 22 20 18 26 22"
-          stroke="currentColor"
+        
+        {/* Foundation line */}
+        <line 
+          x1="12" 
+          y1="30" 
+          x2="28" 
+          y2="30" 
+          stroke="currentColor" 
           strokeWidth="2"
           strokeLinecap="round"
           className="text-primary"
