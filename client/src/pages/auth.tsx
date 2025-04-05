@@ -326,26 +326,7 @@ export default function AuthPage() {
                         />
                       </div>
                       
-                      <FormField
-                        control={registerForm.control}
-                        name="bio"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel className="flex items-center">
-                              <FileText className="h-4 w-4 mr-2 text-muted-foreground" />
-                              Bio
-                            </FormLabel>
-                            <FormControl>
-                              <Textarea 
-                                placeholder="Tell us a little about yourself (optional)" 
-                                className="resize-none" 
-                                {...field} 
-                              />
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
+                     
                       
                       <div className="pt-2">
                         <Button
