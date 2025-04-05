@@ -62,7 +62,7 @@ export function Logo({ className }: LogoProps) {
           className="text-primary"
         />
       </svg>
-      <span className="ml-2 text-2xl font-bold bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
+      <span className="ml-2 text-3xl font-bold bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
         CampusReunite
       </span>
     </div>
