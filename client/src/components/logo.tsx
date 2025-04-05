@@ -16,53 +16,57 @@ export function Logo({ className }: LogoProps) {
         xmlns="http://www.w3.org/2000/svg"
         className="animate-pulse"
       >
-        {/* Main circle representing unity */}
-        <circle
-          cx="20"
-          cy="20"
-          r="15"
+        {/* University Building Base */}
+        <path
+          d="M8 30H32"
+          stroke="currentColor"
+          strokeWidth="2"
+          className="text-primary"
+        />
+        
+        {/* Main Building Structure */}
+        <path
+          d="M10 30V20H30V30"
+          stroke="currentColor"
+          strokeWidth="2"
           className="text-primary"
           fill="currentColor"
           fillOpacity="0.1"
-          stroke="currentColor"
-          strokeWidth="2"
         />
         
-        {/* Graduate caps */}
+        {/* Roof/Dome */}
         <path
-          d="M13 16L20 13L27 16L20 19L13 16"
+          d="M8 20L20 12L32 20"
+          stroke="currentColor"
+          strokeWidth="2"
+          className="text-primary"
+        />
+        
+        {/* Pillars */}
+        <path
+          d="M14 20V30M20 20V30M26 20V30"
+          stroke="currentColor"
+          strokeWidth="2"
+          className="text-primary"
+        />
+        
+        {/* Windows */}
+        <rect x="15" y="22" width="2" height="2" fill="currentColor" className="text-primary"/>
+        <rect x="19" y="22" width="2" height="2" fill="currentColor" className="text-primary"/>
+        <rect x="23" y="22" width="2" height="2" fill="currentColor" className="text-primary"/>
+        
+        {/* People Reuniting */}
+        <circle cx="16" cy="16" r="1.5" fill="currentColor" className="text-primary"/>
+        <circle cx="24" cy="16" r="1.5" fill="currentColor" className="text-primary"/>
+        
+        {/* Connection Arc */}
+        <path
+          d="M16 16C16 16 20 14 24 16"
           stroke="currentColor"
           strokeWidth="1.5"
-          className="text-primary"
-          fill="none"
-        />
-        
-        {/* People dots */}
-        <circle 
-          cx="15" 
-          cy="24" 
-          r="2" 
-          className="text-primary" 
-          fill="currentColor"
-        />
-        <circle 
-          cx="25" 
-          cy="24" 
-          r="2" 
-          className="text-primary" 
-          fill="currentColor"
-        />
-        
-        {/* Connecting arc */}
-        <path
-          d="M15 24C15 24 20 21 25 24"
-          stroke="currentColor"
-          strokeWidth="2"
           strokeLinecap="round"
           className="text-primary"
         />
-        
-        
       </svg>
       <span className="ml-2 text-3xl font-bold bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
         CampusReunite
