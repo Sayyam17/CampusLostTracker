@@ -47,14 +47,23 @@ export async function findPotentialMatches(itemId: number) {
   return potentialMatches;
 }
 
+import natural from 'natural';
+const tokenizer = new natural.WordTokenizer();
+const tfidf = new natural.TfIdf();
+
 function extractKeywords(text: string): string[] {
-  // Basic keyword extraction - you could use a more sophisticated approach
-  const stopWords = new Set(['the', 'and', 'or', 'but', 'in', 'on', 'at', 'to', 'for', 'with', 'by']);
-  return text
-    .toLowerCase()
-    .replace(/[^\w\s]/g, '')
-    .split(/\s+/)
-    .filter(word => word.length > 2 && !stopWords.has(word));
+  // Remove punctuation and normalize
+  const normalized = text.toLowerCase().replace(/[^\w\s]/g, '');
+  
+  // Tokenize and remove stopwords
+  const tokens = tokenizer.tokenize(normalized) || [];
+  const stopwords = new Set(natural.stopwords);
+  
+  // Use Porter stemming
+  const stemmer = natural.PorterStemmer;
+  return tokens
+    .filter(token => token.length > 2 && !stopwords.has(token))
+    .map(token => stemmer.stem(token));
 }
 
 export async function calculateMatchScore(item1: any, item2: any): Promise<number> {

@@ -1,33 +1,20 @@
 
-import { createReadStream } from 'fs';
-import axios from 'axios';
-import FormData from 'form-data';
-import { join } from 'path';
+import { ImageAnnotatorClient } from '@google-cloud/vision';
 
-// This would use a third-party API like Google Vision or Azure Computer Vision
-// You would need to add these to your package.json
+const vision = new ImageAnnotatorClient();
+
 export async function analyzeImage(imagePath: string) {
   try {
-    // Example using a hypothetical API
-    const formData = new FormData();
-    formData.append('image', createReadStream(join(process.cwd(), imagePath)));
+    const [result] = await vision.labelDetection(imagePath);
+    const labels = result.labelAnnotations || [];
     
-    // Replace with actual API endpoint and your API key
-    const response = await axios.post(
-      'https://api.example.com/vision/analyze',
-      formData,
-      {
-        headers: {
-          ...formData.getHeaders(),
-          'Authorization': `Bearer ${process.env.VISION_API_KEY}`
-        }
-      }
-    );
-    
+    const [objectResult] = await vision.objectLocalization(imagePath);
+    const objects = objectResult.localizedObjectAnnotations || [];
+
     return {
-      tags: response.data.tags,
-      description: response.data.description,
-      categories: response.data.categories
+      tags: labels.map(label => label.description || ''),
+      description: labels[0]?.description || '',
+      categories: objects.map(obj => obj.name || '')
     };
   } catch (error) {
     console.error('Error analyzing image:', error);
@@ -39,9 +26,24 @@ export async function analyzeImage(imagePath: string) {
   }
 }
 
-export async function matchSimilarImages(imagePath: string) {
-  // Implementation to compare and find similar images
-  // This would be useful for matching found items with lost item reports
-  // Could use image hashing or more sophisticated ML approaches
-  return [];
+export async function matchSimilarImages(targetImagePath: string, compareImagePath: string) {
+  try {
+    // Get features from both images
+    const [targetResult] = await vision.labelDetection(targetImagePath);
+    const [compareResult] = await vision.labelDetection(compareImagePath);
+    
+    const targetLabels = new Set(targetResult.labelAnnotations?.map(l => l.description) || []);
+    const compareLabels = new Set(compareResult.labelAnnotations?.map(l => l.description) || []);
+    
+    // Calculate similarity score based on matching labels
+    let matches = 0;
+    targetLabels.forEach(label => {
+      if (compareLabels.has(label)) matches++;
+    });
+    
+    return matches / Math.max(targetLabels.size, compareLabels.size);
+  } catch (error) {
+    console.error('Error matching images:', error);
+    return 0;
+  }
 }
