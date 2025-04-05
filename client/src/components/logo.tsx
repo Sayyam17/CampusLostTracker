@@ -64,16 +64,16 @@ export function Logo({ className }: LogoProps) {
           fillOpacity="0.1"
         />
         
-        {/* Reunion Symbol */}
-        <circle cx="16" cy="15" r="2.5" fill="currentColor" className="text-primary"/>
-        <circle cx="24" cy="15" r="2.5" fill="currentColor" className="text-primary"/>
+        {/* Reunion Symbol - People */}
+        <circle cx="15" cy="14" r="2" fill="currentColor" className="text-primary"/>
+        <circle cx="25" cy="14" r="2" fill="currentColor" className="text-primary"/>
+        
+        {/* Connection Arc */}
         <path
-          d="M16 15C16 15 20 13 24 15"
+          d="M15 14C15 14 20 12 25 14"
           stroke="currentColor"
-          strokeWidth="2.5"
+          strokeWidth="1.5"
           strokeLinecap="round"
-          className="text-primary"
-        />
           className="text-primary"
         />
       </svg>
