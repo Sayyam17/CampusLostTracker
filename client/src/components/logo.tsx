@@ -1,3 +1,4 @@
+
 import { cn } from "@/lib/utils";
 
 interface LogoProps {
@@ -15,41 +16,56 @@ export function Logo({ className }: LogoProps) {
         xmlns="http://www.w3.org/2000/svg"
         className="animate-pulse"
       >
-        {/* Main circle */}
-        <circle
-          cx="20"
-          cy="20"
-          r="18"
+        {/* Building Base */}
+        <rect
+          x="8"
+          y="28"
+          width="24"
+          height="2"
           className="text-primary"
+          fill="currentColor"
+        />
+        
+        {/* Main Building Structure */}
+        <path
+          d="M10 28V16H30V28"
           stroke="currentColor"
           strokeWidth="2"
+          className="text-primary"
           fill="currentColor"
           fillOpacity="0.1"
         />
-
-        {/* College building silhouette */}
+        
+        {/* Classical Columns */}
         <path
-          d="M13 28V20H27V28"
+          d="M13 16V28M17 16V28M23 16V28M27 16V28"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          className="text-primary"
+        />
+        
+        {/* Building Dome */}
+        <path
+          d="M8 16C8 16 20 8 32 16"
           stroke="currentColor"
           strokeWidth="2"
           className="text-primary"
+          fill="currentColor"
+          fillOpacity="0.1"
         />
-
-        {/* Roof */}
+        
+        {/* Windows */}
+        <rect x="14" y="20" width="2" height="3" fill="currentColor" className="text-primary"/>
+        <rect x="19" y="20" width="2" height="3" fill="currentColor" className="text-primary"/>
+        <rect x="24" y="20" width="2" height="3" fill="currentColor" className="text-primary"/>
+        
+        {/* Reunion Symbol - Connecting Circles */}
+        <circle cx="15" cy="12" r="2" fill="currentColor" className="text-primary"/>
+        <circle cx="25" cy="12" r="2" fill="currentColor" className="text-primary"/>
+        
+        {/* Connecting Arc */}
         <path
-          d="M12 20L20 14L28 20"
-          stroke="currentColor"
-          strokeWidth="2"
-          className="text-primary"
-        />
-
-        {/* People connecting */}
-        <circle cx="16" cy="17" r="2" fill="currentColor" className="text-primary"/>
-        <circle cx="24" cy="17" r="2" fill="currentColor" className="text-primary"/>
-
-        {/* Connection arc */}
-        <path
-          d="M16 17C16 17 20 15 24 17"
+          d="M15 12C15 12 20 10 25 12"
           stroke="currentColor"
           strokeWidth="2"
           strokeLinecap="round"
