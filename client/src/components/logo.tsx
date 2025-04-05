@@ -16,39 +16,28 @@ export function Logo({ className }: LogoProps) {
         xmlns="http://www.w3.org/2000/svg"
         className="animate-pulse"
       >
-        {/* Graduation Cap */}
+        {/* University Building Base */}
         <path
-          d="M8 20L20 14L32 20L20 26L8 20Z"
-          stroke="currentColor"
-          strokeWidth="2"
-          className="text-primary"
-          fill="currentColor"
-          fillOpacity="0.1"
-        />
-        <path
-          d="M20 26V32"
+          d="M4 30L20 15L36 30"
           stroke="currentColor"
           strokeWidth="2"
           className="text-primary"
         />
-        {/* Connected People */}
-        <circle cx="15" cy="28" r="2" className="text-primary" fill="currentColor"/>
-        <circle cx="25" cy="28" r="2" className="text-primary" fill="currentColor"/>
         <path
-          d="M15 28C15 28 20 24 25 28"
+          d="M8 30L8 35M32 30L32 35M16 30L16 35M24 30L24 35"
           stroke="currentColor"
           strokeWidth="2"
-          strokeLinecap="round"
           className="text-primary"
         />
-        {/* Tassel */}
+        {/* Connection Circles */}
+        <circle cx="14" cy="22" r="3" className="text-primary" fill="currentColor" opacity="0.8"/>
+        <circle cx="26" cy="22" r="3" className="text-primary" fill="currentColor" opacity="0.8"/>
+        {/* Connecting Arc */}
         <path
-          d="M32 20C32 20 33 23 31 25"
+          d="M14 22C14 22 20 18 26 22"
           stroke="currentColor"
           strokeWidth="2"
           strokeLinecap="round"
-          className="text-primary"
-        />
           className="text-primary"
         />
       </svg>
