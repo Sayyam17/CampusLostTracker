@@ -16,42 +16,42 @@ export function Logo({ className }: LogoProps) {
         xmlns="http://www.w3.org/2000/svg"
         className="animate-pulse"
       >
-        {/* Main circle representing unity */}
-        <circle 
-          cx="20" 
-          cy="20" 
-          r="16" 
-          className="text-primary" 
-          stroke="currentColor" 
-          strokeWidth="2"
-          fill="none"
-        />
-        
-        {/* Connection arc */}
+        {/* Graduation caps */}
         <path
-          d="M12 24C12 24 20 16 28 24"
+          d="M10 18L20 12L30 18L20 24L10 18Z"
+          className="text-primary"
+          fill="currentColor"
+          fillOpacity="0.1"
           stroke="currentColor"
           strokeWidth="2"
-          strokeLinecap="round"
+        />
+        <path
+          d="M20 24V28"
+          stroke="currentColor"
+          strokeWidth="2"
           className="text-primary"
         />
         
-        {/* Person/community dot */}
+        {/* Connection circles representing reunion */}
         <circle 
-          cx="20" 
-          cy="12" 
-          r="3" 
+          cx="15" 
+          cy="30" 
+          r="2.5" 
           className="text-primary" 
-          fill="currentColor"
+          fill="currentColor" 
+        />
+        <circle 
+          cx="25" 
+          cy="30" 
+          r="2.5" 
+          className="text-primary" 
+          fill="currentColor" 
         />
         
-        {/* Foundation line */}
-        <line 
-          x1="12" 
-          y1="30" 
-          x2="28" 
-          y2="30" 
-          stroke="currentColor" 
+        {/* Connecting arc showing reunion */}
+        <path
+          d="M15 30C15 30 20 26 25 30"
+          stroke="currentColor"
           strokeWidth="2"
           strokeLinecap="round"
           className="text-primary"
