@@ -10,7 +10,7 @@ export default function AboutPage() {
       </section>
 
       <section className="text-center max-w-3xl mx-auto">
-        <h1 className="text-4xl  font-bold mb-4">CampusReunite</h1>
+        <h1 className="text-4xl font-bold mb-4 animate__animated animate__lightSpeedInRight">CampusReunite</h1>
         <p className="text-muted-foreground mb-8">
           Connecting people with their lost belongings on campus.
         </p>
