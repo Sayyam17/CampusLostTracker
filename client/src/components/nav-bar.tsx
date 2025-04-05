@@ -1,6 +1,7 @@
 import { Link, useLocation } from "wouter";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/use-auth";
+import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
 import AnimatedContainer from "@/components/ui/animated-container";
 import {
