@@ -14,13 +14,23 @@ export function Logo({ className }: LogoProps) {
         viewBox="0 0 40 40"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="animate-pulse"
       >
+        {/* Outer Circle */}
+        <circle
+          cx="20"
+          cy="20"
+          r="19"
+          stroke="currentColor"
+          strokeWidth="2"
+          className="text-primary"
+          fill="none"
+        />
+        
         {/* Building Base */}
         <rect
-          x="8"
+          x="10"
           y="28"
-          width="24"
+          width="20"
           height="2"
           className="text-primary"
           fill="currentColor"
@@ -28,7 +38,7 @@ export function Logo({ className }: LogoProps) {
         
         {/* Main Building Structure */}
         <path
-          d="M10 28V16H30V28"
+          d="M12 28V18H28V28"
           stroke="currentColor"
           strokeWidth="2"
           className="text-primary"
@@ -38,7 +48,7 @@ export function Logo({ className }: LogoProps) {
         
         {/* Classical Columns */}
         <path
-          d="M13 16V28M17 16V28M23 16V28M27 16V28"
+          d="M14 18V28M18 18V28M22 18V28M26 18V28"
           stroke="currentColor"
           strokeWidth="1.5"
           className="text-primary"
@@ -46,7 +56,7 @@ export function Logo({ className }: LogoProps) {
         
         {/* Building Dome */}
         <path
-          d="M8 16C8 16 20 8 32 16"
+          d="M10 18C10 18 20 12 30 18"
           stroke="currentColor"
           strokeWidth="2"
           className="text-primary"
@@ -54,21 +64,16 @@ export function Logo({ className }: LogoProps) {
           fillOpacity="0.1"
         />
         
-        {/* Windows */}
-        <rect x="14" y="20" width="2" height="3" fill="currentColor" className="text-primary"/>
-        <rect x="19" y="20" width="2" height="3" fill="currentColor" className="text-primary"/>
-        <rect x="24" y="20" width="2" height="3" fill="currentColor" className="text-primary"/>
-        
-        {/* Reunion Symbol - Connecting Circles */}
-        <circle cx="15" cy="12" r="2" fill="currentColor" className="text-primary"/>
-        <circle cx="25" cy="12" r="2" fill="currentColor" className="text-primary"/>
-        
-        {/* Connecting Arc */}
+        {/* Reunion Symbol */}
+        <circle cx="16" cy="15" r="2.5" fill="currentColor" className="text-primary"/>
+        <circle cx="24" cy="15" r="2.5" fill="currentColor" className="text-primary"/>
         <path
-          d="M15 12C15 12 20 10 25 12"
+          d="M16 15C16 15 20 13 24 15"
           stroke="currentColor"
-          strokeWidth="2"
+          strokeWidth="2.5"
           strokeLinecap="round"
+          className="text-primary"
+        />
           className="text-primary"
         />
       </svg>
