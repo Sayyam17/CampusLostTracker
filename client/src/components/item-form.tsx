@@ -257,51 +257,7 @@ export default function ItemForm({ onSubmit, isSubmitting, type = 'lost' }: Item
         </div>
 
         <div className={`space-y-6 ${activeStep === 2 ? 'border-l-2 border-primary pl-4' : ''}`}>
-          <TooltipProvider>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <div>
-                  <FormField
-                    control={form.control}
-                    name="category"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="flex items-center gap-2">
-                          <Tag className="h-4 w-4" />
-                          Category
-                        </FormLabel>
-                        <Select 
-                          onValueChange={field.onChange} 
-                          defaultValue={field.value}
-                        >
-                          <FormControl>
-                            <SelectTrigger>
-                              <SelectValue placeholder="Select a category" />
-                            </SelectTrigger>
-                          </FormControl>
-                          <SelectContent>
-                            <SelectItem value="electronics">Electronics</SelectItem>
-                            <SelectItem value="clothing">Clothing</SelectItem>
-                            <SelectItem value="jewelry">Jewelry</SelectItem>
-                            <SelectItem value="documents">Documents</SelectItem>
-                            <SelectItem value="keys">Keys</SelectItem>
-                            <SelectItem value="other">Other</SelectItem>
-                          </SelectContent>
-                        </Select>
-                        <FormDescription>
-                          Select the category that best matches your item
-                        </FormDescription>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                </div>
-              </TooltipTrigger>
-              <TooltipContent>
-                <p>Categorizing helps others find your item faster</p>
-              </TooltipContent>
-            </Tooltip>
-          </TooltipProvider>
+          
           
           <TooltipProvider>
             <Tooltip>
