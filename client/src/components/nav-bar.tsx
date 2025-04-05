@@ -30,11 +30,8 @@ export default function NavBar() {
           {/* Left section with logo */}
           <div className="w-1/4 flex justify-start">
             <AnimatedContainer animation="slideIn">
-              <Link 
-                href="/" 
-                className="text-2xl font-bold bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent animate__animated animate__bounceInDown"
-              >
-                CampusReunite
+              <Link href="/">
+                <Logo className="animate__animated animate__bounceInDown" />
               </Link>
             </AnimatedContainer>
           </div>
