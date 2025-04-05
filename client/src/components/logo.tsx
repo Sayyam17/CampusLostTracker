@@ -16,49 +16,62 @@ export function Logo({ className }: LogoProps) {
         xmlns="http://www.w3.org/2000/svg"
         className="animate-pulse"
       >
-        {/* University Building */}
-        <path
-          d="M8 15L20 8L32 15L20 22L8 15Z"
+        {/* Main circle representing unity */}
+        <circle
+          cx="20"
+          cy="20"
+          r="15"
           className="text-primary"
           fill="currentColor"
           fillOpacity="0.1"
           stroke="currentColor"
           strokeWidth="2"
         />
+        
+        {/* Graduate caps */}
         <path
-          d="M12 15V30M28 15V30M20 22V30"
+          d="M13 16L20 13L27 16L20 19L13 16"
           stroke="currentColor"
-          strokeWidth="2"
+          strokeWidth="1.5"
           className="text-primary"
+          fill="none"
         />
-        {/* Pillars base */}
-        <path
-          d="M10 30H30"
-          stroke="currentColor"
-          strokeWidth="2"
-          className="text-primary"
-        />
-        {/* People reuniting */}
+        
+        {/* People dots */}
         <circle 
-          cx="16" 
-          cy="26" 
+          cx="15" 
+          cy="24" 
           r="2" 
           className="text-primary" 
           fill="currentColor"
         />
         <circle 
-          cx="24" 
-          cy="26" 
+          cx="25" 
+          cy="24" 
           r="2" 
           className="text-primary" 
           fill="currentColor"
         />
-        {/* Connection heart */}
+        
+        {/* Connecting arc */}
         <path
-          d="M16 26C16 26 20 22 24 26"
+          d="M15 24C15 24 20 21 25 24"
           stroke="currentColor"
           strokeWidth="2"
           strokeLinecap="round"
+          className="text-primary"
+        />
+        
+        {/* Inner decorative ring */}
+        <circle
+          cx="20"
+          cy="20"
+          r="10"
+          className="text-primary"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1"
+          strokeDasharray="2 2"
           className="text-primary"
         />
       </svg>
