@@ -1,5 +1,5 @@
-
 import { cn } from "@/lib/utils";
+import { motion } from "framer-motion";
 
 interface LogoProps {
   className?: string;
@@ -25,7 +25,7 @@ export function Logo({ className }: LogoProps) {
           className="text-primary"
           fill="none"
         />
-        
+
         {/* Building Base */}
         <rect
           x="10"
@@ -35,7 +35,7 @@ export function Logo({ className }: LogoProps) {
           className="text-primary"
           fill="currentColor"
         />
-        
+
         {/* Main Building Structure */}
         <path
           d="M12 28V18H28V28"
@@ -45,7 +45,7 @@ export function Logo({ className }: LogoProps) {
           fill="currentColor"
           fillOpacity="0.1"
         />
-        
+
         {/* Classical Columns */}
         <path
           d="M14 18V28M18 18V28M22 18V28M26 18V28"
@@ -53,7 +53,7 @@ export function Logo({ className }: LogoProps) {
           strokeWidth="1.5"
           className="text-primary"
         />
-        
+
         {/* Building Dome */}
         <path
           d="M10 18C10 18 20 12 30 18"
@@ -63,23 +63,30 @@ export function Logo({ className }: LogoProps) {
           fill="currentColor"
           fillOpacity="0.1"
         />
-        
+
         {/* Reunion Symbol - People */}
-        <circle cx="15" cy="14" r="2" fill="currentColor" className="text-primary"/>
-        <circle cx="25" cy="14" r="2" fill="currentColor" className="text-primary"/>
-        
-        {/* Connection Arc */}
+        <circle cx="15" cy="11" r="2" fill="currentColor" className="text-primary" />
+        <circle cx="25" cy="11" r="2" fill="currentColor" className="text-primary" />
+
+        {/* Connection Arc - raised slightly */}
         <path
-          d="M15 14C15 14 20 12 25 14"
+          d="M15 11C15 11 20 8 25 11"
           stroke="currentColor"
           strokeWidth="1.5"
           strokeLinecap="round"
           className="text-primary"
         />
       </svg>
-      <span className="ml-2 text-3xl font-bold bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
+
+      {/* Animated Brand Text */}
+      <motion.span
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+        className="ml-2 text-3xl font-bold bg-gradient-to-r from-primary to-primary/70 bg-clip-text "
+      >
         CampusReunite
-      </span>
+      </motion.span>
     </div>
   );
 }

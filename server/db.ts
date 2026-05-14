@@ -1,7 +1,12 @@
+import { drizzle } from "drizzle-orm/node-postgres";
+import pg from "pg"; // Import 'pg' as default
+import * as schema from "../shared/schema.ts";
 
-import { drizzle } from 'drizzle-orm/better-sqlite3';
-import Database from 'better-sqlite3';
-import * as schema from "@shared/schema";
+// Use Pool from the default export of 'pg'
+const pool = new pg.Pool({
+  connectionString: 'postgres://postgres:sayyam123@localhost:5432/postgres',
+});
 
-const sqlite = new Database('sqlite.db');
-export const db = drizzle(sqlite, { schema });
+export const db = drizzle(pool, { schema });
+
+export { pool };

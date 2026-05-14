@@ -1,13 +1,14 @@
-import type { Express } from "express";
-import { createServer, type Server } from "http";
-import { WebSocketServer, WebSocket } from "ws";
-import { storage } from "./storage";
 import { insertItemSchema, insertMessageSchema } from "@shared/schema";
-import multer from "multer";
-import { mkdir } from "fs/promises";
-import { join } from "path";
+import type { Express } from "express";
 import express from "express";
+import { mkdir } from "fs/promises";
+import { createServer, type Server } from "http";
+import multer from "multer";
+import { join } from "path";
+import { WebSocket, WebSocketServer } from "ws";
 import { setupAuth } from "./auth";
+import { pool } from "./db";
+import { DbStorage } from "./storage";
 
 // Configure multer for memory storage
 const upload = multer({ storage: multer.memoryStorage() });
@@ -17,7 +18,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
   const wss = new WebSocketServer({ server: httpServer, path: '/ws' });
 
   // Setup authentication
-  setupAuth(app);
+  setupAuth(app, pool);
+
+  const storage = new DbStorage(); 
 
   // Ensure uploads directory exists
   const uploadDir = join(process.cwd(), 'uploads');

@@ -1,56 +1,37 @@
-import { Item, InsertItem, Message, InsertMessage, User, InsertUser } from "@shared/schema";
+import { eq, ilike, or } from "drizzle-orm";
+import { db, pool } from "../server/db.ts"; // Import db and pool from db.ts
+import {
+  users,
+  items,
+  messages,
+  InsertUser,
+  InsertItem,
+  InsertMessage,
+  User,
+  Item,
+  Message,
+} from "@shared/schema";
 import { writeFile } from "fs/promises";
 import { join } from "path";
 import session from "express-session";
-import createMemoryStore from "memorystore";
+import createPgSession from "connect-pg-simple";
 
-const MemoryStore = createMemoryStore(session);
+// Initialize session store with PgSession
+const PgSession = createPgSession(session);
 
-export interface IStorage {
-  // Users
-  getUser(id: number): Promise<User | undefined>;
-  getUserByUsername(username: string): Promise<User | undefined>;
-  createUser(user: InsertUser): Promise<User>;
-
-  // Items
-  getItems(): Promise<Item[]>;
-  getItem(id: number): Promise<Item | undefined>;
-  createItem(item: InsertItem): Promise<Item>;
-  updateItemStatus(id: number, status: string): Promise<Item | undefined>;
-  deleteItem(id: number): Promise<boolean>;
-  searchItems(query: string): Promise<Item[]>;
-  uploadImage(file: Express.Multer.File): Promise<string>;
-
-  // Messages
-  getMessages(itemId?: number): Promise<Message[]>;
-  createMessage(message: InsertMessage): Promise<Message>;
-
-  // Session
-  sessionStore: session.Store;
-}
-
-export class MemStorage implements IStorage {
-  private items: Map<number, Item>;
-  private messages: Map<number, Message>;
-  private users: Map<number, User>;
-  private usernames: Map<string, number>;
-  private userId: number = 1;
-  private itemId: number = 1;
-  private messageId: number = 1;
+export class DbStorage {
   sessionStore: session.Store;
 
   constructor() {
-    this.items = new Map();
-    this.messages = new Map();
-    this.users = new Map();
-    this.usernames = new Map();
-    this.sessionStore = new MemoryStore({
-      checkPeriod: 86400000 // prune expired entries every 24h
+    // Initialize session store with the pool from db.ts
+    this.sessionStore = new PgSession({
+      pool, // Use the pool imported from db.ts
+      tableName: "users", 
     });
   }
 
   async uploadImage(file: Express.Multer.File): Promise<string> {
-    const uploadDir = join(process.cwd(), 'uploads');
+    const uploadDir = join(process.cwd(), "uploads");
     const filename = `${Date.now()}-${file.originalname}`;
     const filepath = join(uploadDir, filename);
 
@@ -58,106 +39,72 @@ export class MemStorage implements IStorage {
     return `/uploads/${filename}`;
   }
 
+  // Users
   async getUser(id: number): Promise<User | undefined> {
-    return this.users.get(id);
+    const result = await db.select().from(users).where(eq(users.id, id)).limit(1);
+    return result[0];
   }
 
   async getUserByUsername(username: string): Promise<User | undefined> {
-    const userId = this.usernames.get(username);
-    if (userId === undefined) return undefined;
-    return this.users.get(userId);
+    const result = await db.select().from(users).where(eq(users.username, username)).limit(1);
+    return result[0];
   }
 
-  async createUser(insertUser: InsertUser): Promise<User> {
-    const id = this.userId++;
-    const user: User = {
-      ...insertUser,
-      id,
-      email: insertUser.email || null,
-      fullName: insertUser.fullName || null,
-      phone: insertUser.phone || null,
-      studentId: insertUser.studentId || null,
-      department: insertUser.department || null,
-      bio: insertUser.bio || null,
-      avatarUrl: insertUser.avatarUrl || null,
-      createdAt: new Date()
-    };
-    this.users.set(id, user);
-    this.usernames.set(user.username, id);
-    return user;
+  async createUser(user: InsertUser): Promise<User> {
+    const result = await db.insert(users).values(user).returning();
+    return result[0];
   }
 
+  // Items
   async getItems(): Promise<Item[]> {
-    return Array.from(this.items.values());
+    return db.select().from(items);
   }
 
   async getItem(id: number): Promise<Item | undefined> {
-    return this.items.get(id);
+    const result = await db.select().from(items).where(eq(items.id, id)).limit(1);
+    return result[0];
   }
 
-  async createItem(insertItem: InsertItem): Promise<Item> {
-    const id = this.itemId++;
-    const item: Item = {
-      ...insertItem,
-      id,
-      status: 'open',
-      category: insertItem.category || null,
-      imageUrl: insertItem.imageUrl || null,
-      contactPhone: insertItem.contactPhone || null,
-      lostFoundDate: insertItem.lostFoundDate || null,
-      reportedAt: new Date()
-    };
-    this.items.set(id, item);
-    return item;
+  async createItem(item: InsertItem): Promise<Item> {
+    const result = await db.insert(items).values(item).returning();
+    return result[0];
   }
 
   async updateItemStatus(id: number, status: string): Promise<Item | undefined> {
-    const item = this.items.get(id);
-    if (!item) return undefined;
-
-    const updatedItem = { ...item, status };
-    this.items.set(id, updatedItem);
-    return updatedItem;
+    const result = await db.update(items).set({ status }).where(eq(items.id, id)).returning();
+    return result[0];
   }
 
   async deleteItem(id: number): Promise<boolean> {
-    const item = this.items.get(id);
-    if (!item) return false;
-    
-    return this.items.delete(id);
+    const result = await db.delete(items).where(eq(items.id, id)).returning();
+    return result.length > 0;
   }
 
   async searchItems(query: string): Promise<Item[]> {
-    const lowercaseQuery = query.toLowerCase();
-    return Array.from(this.items.values()).filter(item =>
-      item.title.toLowerCase().includes(lowercaseQuery) ||
-      item.description.toLowerCase().includes(lowercaseQuery) ||
-      item.location.toLowerCase().includes(lowercaseQuery)
-    );
+    const pattern = `%${query}%`;
+    return db
+      .select()
+      .from(items)
+      .where(
+        or(
+          ilike(items.title, pattern),
+          ilike(items.description, pattern),
+          ilike(items.location, pattern)
+        )
+      );
   }
 
+  // Messages
   async getMessages(itemId?: number): Promise<Message[]> {
-    const allMessages = Array.from(this.messages.values());
-    
+    const base = db.select().from(messages).orderBy(messages.sentAt);
     if (itemId !== undefined) {
-      return allMessages
-        .filter(msg => msg.itemId === itemId)
-        .sort((a, b) => a.sentAt.getTime() - b.sentAt.getTime());
+      return base.where(eq(messages.itemId, itemId));
     }
-    
-    return allMessages.sort((a, b) => a.sentAt.getTime() - b.sentAt.getTime());
+    return base;
   }
 
-  async createMessage(insertMessage: InsertMessage): Promise<Message> {
-    const id = this.messageId++;
-    const message: Message = {
-      ...insertMessage,
-      id,
-      sentAt: new Date()
-    };
-    this.messages.set(id, message);
-    return message;
+  async createMessage(message: InsertMessage): Promise<Message> {
+    const result = await db.insert(messages).values(message).returning();
+    return result[0];
   }
 }
-
-export const storage = new MemStorage();

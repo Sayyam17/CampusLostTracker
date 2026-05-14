@@ -6,11 +6,11 @@ export default function AboutPage() {
     <div className="space-y-8">
       {/* Page Title */}
       <section className="py-8 bg-muted rounded-lg text-center">
-        <h1 className="text-4xl md:text-5xl font-bold">Reconnect with Your Belongings</h1>
+        <h1 className="text-3xl md:text-5xl font-bold animate__animated animate__lightSpeedInLeft">Reconnect with Your Belongings</h1>
       </section>
 
       <section className="text-center max-w-3xl mx-auto">
-        <h1 className="text-4xl font-bold mb-4 animate__animated animate__lightSpeedInRight">CampusReunite</h1>
+        <h1 className="text-5xl font-bold mb-4 animate__animated animate__lightSpeedInRight">CampusReunite</h1>
         <p className="text-muted-foreground mb-8">
           Connecting people with their lost belongings on campus.
         </p>
